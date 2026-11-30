@@ -23,25 +23,37 @@ const labels = { ...copy[lang].nav, privacy: f.privacy };
 const home = url(route(lang, 'home'));
 const site = Astro.site!.origin;
 const others = pageLangs(page);
-// The site language follows the browser: the English root sends each visitor to their own
-// language the first time (not when they come from another page of the site).
-const homes = Object.fromEntries(LANGS.filter((l) => l !== 'en').map((l) => [l, url(route(l, 'home'))]));
+// The site language follows the visitor. Arriving from outside on an English page (the one search
+// engines and shared links give by default), they go to the language they picked in the footer
+// before or else to the first language of their browser the site has (the browser's language is
+// usually the system's). Pages that only exist in English and Spanish keep English for the rest.
+const here = Object.fromEntries(LANGS.map((l) => [l, url(route(l, page))]));
+const NAMES: Record<Lang, string> = { en: 'English', es: 'Español', pt: 'Português', fr: 'Français', de: 'Deutsch', it: 'Italiano', pl: 'Polski', vi: 'Tiếng Việt', th: 'ไทย', id: 'Bahasa Indonesia' };
 ---
 <!doctype html>
 <html lang={lang}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  {page === 'home' && lang === 'en' && (
-    <script is:inline define:vars={{ homes }}>
+  {lang === 'en' && (
+    <script is:inline define:vars={{ here }}>
       try {
-        const own = document.referrer && new URL(document.referrer).origin === location.origin;
+        // Only the first page of a visit: moving around the site never changes the language.
+        const own = sessionStorage.getItem('superhsk-in') || (document.referrer && new URL(document.referrer).origin === location.origin);
         if (!own) {
-          for (const tag of navigator.languages || [navigator.language]) {
-            const code = String(tag).toLowerCase().split('-')[0];
-            if (code === 'en') break;
-            if (homes[code]) { location.replace(homes[code]); break; }
+          // Languages close enough to one the site has: Catalan, Galician and Basque speakers
+          // usually read Spanish, Malay speakers Indonesian.
+          const near = { ca: 'es', gl: 'es', eu: 'es', ms: 'id' };
+          let want = localStorage.getItem('superhsk-lang');
+          if (!here[want]) {
+            want = 'en';
+            for (const tag of navigator.languages || [navigator.language]) {
+              const code = String(tag).toLowerCase().split('-')[0];
+              const l = here[code] ? code : near[code];
+              if (l) { want = l; break; }
+            }
           }
+          if (here[want] !== location.pathname) location.replace(here[want] + location.hash);
         }
       } catch {}
     </script>
@@ -84,10 +96,21 @@ const homes = Object.fromEntries(LANGS.filter((l) => l !== 'en').map((l) => [l, 
     <a href={url(route(lang, 'privacy'))} aria-current={page === 'privacy' ? 'page' : undefined}>{f.privacy}</a>
     <a href={url(route(lang, 'terms'))} aria-current={page === 'terms' ? 'page' : undefined}>{f.terms}</a>
     <a href={url(route(lang, 'legal'))} aria-current={page === 'legal' ? 'page' : undefined}>{f.legal}</a>
+    <nav class="langs" aria-label="Language">
+      {others.map((l) => <a href={url(route(l, page))} hreflang={l} lang={l} data-lang={l} aria-current={l === lang ? 'true' : undefined}>{NAMES[l]}</a>)}
+    </nav>
   </footer>
   <button class="totop" type="button" aria-label={f.top}>
     <svg viewBox="0 0 48 48" aria-hidden="true"><circle class="ring-bg" cx="24" cy="24" r="21" /><circle class="ring" cx="24" cy="24" r="21" pathLength="1" /><path class="arrow" d="M24 32V17M17 23l7-7 7 7" /></svg>
   </button>
   <script>import "../scripts/motion.ts";</script>
+  <script>
+    try { sessionStorage.setItem('superhsk-in', '1'); } catch { /* private mode */ }
+    // A language picked in the footer wins over the browser's the next time.
+    document.addEventListener('click', (e) => {
+      const l = (e.target as HTMLElement).closest<HTMLElement>('.langs a')?.dataset.lang;
+      if (l) try { localStorage.setItem('superhsk-lang', l); } catch { /* private mode */ }
+    });
+  </script>
 </body>
 </html>
