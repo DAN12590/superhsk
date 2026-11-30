@@ -1,53 +1,38 @@
 ---
 import Base from '../layouts/Base.astro';
+import { docCopy } from '../copy/docs';
 import { route, url, type DocLang as Lang } from '../i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const es = lang === 'es';
 
-type Word = [string, string, string, string];
-const levels: { name: string; state: string; later?: boolean; about: string; words: Word[] }[] = [
-  {
-    name: 'HSK 1', state: es ? 'Disponible' : 'Ready',
-    about: es ? 'Lo básico para presentarte: saludos, números, la familia, la hora y lo que comes y bebes.' : 'The basics to introduce yourself: greetings, numbers, family, time and what you eat and drink.',
-    words: [['便宜', 'piányi', 'cheap', 'barato'], ['谢谢', 'xièxie', 'thank you', 'gracias'], ['朋友', 'péngyou', 'friend', 'amigo'], ['喝', 'hē', 'to drink', 'beber'],
-            ['水', 'shuǐ', 'water', 'agua'], ['今天', 'jīntiān', 'today', 'hoy'], ['猫', 'māo', 'cat', 'gato'], ['学生', 'xuésheng', 'student', 'estudiante']],
-  },
-  {
-    name: 'HSK 2', state: es ? 'Disponible' : 'Ready',
-    about: es ? 'El día a día: ir de compras, pedir comida, moverte por la ciudad, el tiempo y tus planes.' : 'Everyday life: shopping, ordering food, getting around, the weather and your plans.',
-    words: [['咖啡', 'kāfēi', 'coffee', 'café'], ['旅游', 'lǚyóu', 'to travel', 'viajar'], ['运动', 'yùndòng', 'sport', 'deporte'], ['生日', 'shēngrì', 'birthday', 'cumpleaños'],
-            ['准备', 'zhǔnbèi', 'to prepare', 'preparar'], ['已经', 'yǐjīng', 'already', 'ya'], ['快乐', 'kuàilè', 'happy', 'feliz'], ['送', 'sòng', 'to give', 'regalar']],
-  },
-  {
-    name: 'HSK 3', state: es ? 'Disponible' : 'Ready',
-    about: es ? 'Hablar de tu vida: costumbres, salud, lo que te interesa, lo que te preocupa y lo que has decidido.' : 'Talking about your life: habits, health, what interests or worries you and what you have decided.',
-    words: [['习惯', 'xíguàn', 'habit', 'costumbre'], ['健康', 'jiànkāng', 'health', 'salud'], ['决定', 'juédìng', 'to decide', 'decidir'], ['担心', 'dānxīn', 'to worry', 'preocuparse'],
-            ['环境', 'huánjìng', 'environment', 'entorno'], ['季节', 'jìjié', 'season', 'estación'], ['安静', 'ānjìng', 'quiet', 'tranquilo'], ['感兴趣', 'gǎn xìngqù', 'interested', 'interesarse']],
-  },
-  {
-    name: 'HSK 4', state: es ? 'Disponible' : 'Ready',
-    about: es ? 'Textos más largos, opiniones y matices: noticias, trabajo, dinero, viajes y defender lo que piensas.' : 'Longer texts, opinions and nuance: news, work, money, travel and arguing your point.',
-    words: [['经验', 'jīngyàn', 'experience', 'experiencia'], ['解释', 'jiěshì', 'to explain', 'explicar'], ['尊重', 'zūnzhòng', 'to respect', 'respetar'], ['积极', 'jījí', 'active, positive', 'activo, positivo'],
-            ['建议', 'jiànyì', 'to suggest', 'sugerir'], ['也许', 'yěxǔ', 'perhaps', 'quizás'], ['甚至', 'shènzhì', 'even', 'incluso'], ['肯定', 'kěndìng', 'definitely', 'seguro']],
-  },
-  {
-    name: 'HSK 5', state: es ? 'Disponible' : 'Ready',
-    about: es ? 'Lecturas largas, chino escrito más formal y frases hechas, en dos partes: 5A (la vida diaria a fondo) y 5B (sociedad, cultura y chino escrito).' : 'Long readings, more formal written Chinese and set phrases, in two parts: 5A (daily life in depth) and 5B (society, culture and written Chinese).',
-    words: [['未来', 'wèilái', 'future', 'futuro'], ['合作', 'hézuò', 'to cooperate', 'cooperar'], ['意义', 'yìyì', 'meaning', 'sentido'], ['曾经', 'céngjīng', 'once, in the past', 'alguna vez, antes'],
-            ['似乎', 'sìhū', 'to seem', 'parecer'], ['居然', 'jūrán', 'unexpectedly', 'sorprendentemente'], ['事业', 'shìyè', 'career', 'carrera'], ['媒体', 'méitǐ', 'media', 'medios']],
-  },
-  {
-    name: 'HSK 6', state: es ? 'Disponible' : 'Ready',
-    about: es ? '1.140 palabras nuevas para leer textos de verdad, matizar y expresar ideas abstractas.' : '1,140 new words to read real texts, add nuance and express abstract ideas.',
-    words: [['智慧', 'zhìhuì', 'wisdom', 'sabiduría'], ['平衡', 'pínghéng', 'balance', 'equilibrio'], ['和谐', 'héxié', 'harmony', 'armonía'], ['灵活', 'línghuó', 'flexible', 'flexible'],
-            ['协调', 'xiétiáo', 'to coordinate', 'coordinar'], ['创意', 'chuàngyì', 'creative idea', 'idea creativa'], ['仿佛', 'fǎngfú', 'as if', 'como si'], ['诞生', 'dànshēng', 'to be born', 'nacer']],
-  },
+const L = docCopy[lang].levels;
+const words = [
+  [
+    ['便宜', 'piányi'], ['谢谢', 'xièxie'], ['朋友', 'péngyou'], ['喝', 'hē'],
+    ['水', 'shuǐ'], ['今天', 'jīntiān'], ['猫', 'māo'], ['学生', 'xuésheng'],
+  ],
+  [
+    ['咖啡', 'kāfēi'], ['旅游', 'lǚyóu'], ['运动', 'yùndòng'], ['生日', 'shēngrì'],
+    ['准备', 'zhǔnbèi'], ['已经', 'yǐjīng'], ['快乐', 'kuàilè'], ['送', 'sòng'],
+  ],
+  [
+    ['习惯', 'xíguàn'], ['健康', 'jiànkāng'], ['决定', 'juédìng'], ['担心', 'dānxīn'],
+    ['环境', 'huánjìng'], ['季节', 'jìjié'], ['安静', 'ānjìng'], ['感兴趣', 'gǎn xìngqù'],
+  ],
+  [
+    ['经验', 'jīngyàn'], ['解释', 'jiěshì'], ['尊重', 'zūnzhòng'], ['积极', 'jījí'],
+    ['建议', 'jiànyì'], ['也许', 'yěxǔ'], ['甚至', 'shènzhì'], ['肯定', 'kěndìng'],
+  ],
+  [
+    ['未来', 'wèilái'], ['合作', 'hézuò'], ['意义', 'yìyì'], ['曾经', 'céngjīng'],
+    ['似乎', 'sìhū'], ['居然', 'jūrán'], ['事业', 'shìyè'], ['媒体', 'méitǐ'],
+  ],
+  [
+    ['智慧', 'zhìhuì'], ['平衡', 'pínghéng'], ['和谐', 'héxié'], ['灵活', 'línghuó'],
+    ['协调', 'xiétiáo'], ['创意', 'chuàngyì'], ['仿佛', 'fǎngfú'], ['诞生', 'dànshēng'],
+  ],
 ];
-const L = es
-  ? { title: 'Niveles — SuperHSK', h1: 'Los niveles', lead: 'El HSK es el examen oficial de chino. El curso sigue sus niveles del HSK 3.0, la versión actual, y cada uno se apoya en el anterior. Toca una palabra para ver qué significa.', method: 'Ver cómo funciona una unidad' }
-  : { title: 'Levels — SuperHSK', h1: 'The levels', lead: 'HSK is the official Chinese exam. The course follows its HSK 3.0 levels, the current version, and each one builds on the one before. Tap a word to see its meaning.', method: 'See how a unit works' };
 ---
 <Base lang={lang} title={L.title} description={L.lead} page="levels">
   <main class="inner">
@@ -59,24 +44,24 @@ const L = es
       {[[1, 294], [2, 491], [3, 978], [4, 1950], [5, 3497], [6, 4637]].map(([n, w]) => (
         <div class="stair" style={`--h:${Math.sqrt(w / 4637).toFixed(3)}`}>
           <b class="stair-n">{n}</b>
-          <span class="stair-w">{w}</span><span class="stair-l">{es ? 'palabras' : 'words'}</span>
+          <span class="stair-w">{w}</span><span class="stair-l">{L.stairLabel}</span>
         </div>
       ))}
     </div>
-    {levels.map((lv, i) => (
-      <section class={`level ${lv.later ? 'later' : ''}`}>
+    {L.items.map((lv, i) => (
+      <section class="level">
         <span class="lv-big" aria-hidden="true">{i + 1}</span>
         <div class="lv-head">
           <h2>{lv.name}</h2>
-          <span class="state">{lv.state}</span>
+          <span class="state">{L.state}</span>
           <p>{lv.about}</p>
         </div>
         <ul class="words">
-          {lv.words.map(([hz, py, en, esp]) => (
+          {words[i].map(([hz, py], j) => (
             <li>
               <button type="button" class="word" aria-pressed="false">
                 <span class="front"><span class="hz" lang="zh-CN">{hz}</span><span class="py">{py}</span></span>
-                <span class="back">{es ? esp : en}</span>
+                <span class="back">{lv.meanings[j]}</span>
               </button>
             </li>
           ))}

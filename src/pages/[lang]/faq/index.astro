@@ -1,0 +1,11 @@
+---
+import C from '../../../components/Faq.astro';
+import { DOC_LANGS } from '../../../copy/docs';
+import type { DocLang } from '../../../i18n';
+
+export function getStaticPaths() {
+  return DOC_LANGS.filter((lang) => lang !== 'en' && lang !== 'es').map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as DocLang;
+---
+<C lang={lang} />
