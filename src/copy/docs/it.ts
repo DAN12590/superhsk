@@ -49,7 +49,7 @@ const it: DocCopy = {
       ['Serve una connessione Internet?', 'Non per la maggior parte del corso. Le conversazioni con l’IA e il riconoscimento vocale richiedono una connessione.', 'andare online'],
       ['Quanto dovrei studiare al giorno?', 'Bastano dieci o venti minuti: una lezione e i tuoi ripassi. Un po’ ogni giorno funziona meglio di tanto tutto in una volta alla settimana.', 'ogni giorno'],
       ['E se cambio telefono?', 'I tuoi progressi sono salvati sul telefono. Esporta un backup dalle impostazioni e importalo sul nuovo dispositivo.', 'cambiare'],
-      ['C’è una versione per iPhone?', 'Non ancora. SuperHSK è disponibile solo per Android.', 'Apple'],
+      ['C’è una versione per iPhone?', 'Non ancora. SuperHSK è disponibile solo per Android.', 'mela'],
       ['Ho trovato un errore. Come ve lo segnalo?', 'Ogni esercizio ha un pulsante per segnalare un problema, che ci arriva insieme all’esercizio. Puoi anche scriverci a {mail}.', 'sbagliato, errore'],
     ],
   },

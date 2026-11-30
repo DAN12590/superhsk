@@ -2,8 +2,8 @@ import type { DocCopy } from './en';
 
 const vi: DocCopy = {
   method: {
-    title: 'Một bài học diễn ra thế nào — SuperHSK',
-    h1: 'Một bài học diễn ra thế nào',
+    title: 'Một chủ đề diễn ra thế nào — SuperHSK',
+    h1: 'Một chủ đề diễn ra thế nào',
     lead: 'Khóa học gồm nhiều chủ đề. Mỗi chủ đề xoay quanh một tình huống, như gọi món hay kể về gia đình, và hướng dẫn bạn qua cùng bảy bước.',
     steps: [
       { title: 'Từ mới', text: 'Mỗi từ có âm thanh, pinyin, thanh điệu và câu ví dụ. Bạn nhìn, nghe rồi chọn nghĩa của từ.' },
@@ -22,7 +22,7 @@ const vi: DocCopy = {
     title: 'Cấp độ — SuperHSK',
     h1: 'Các cấp độ',
     lead: 'HSK là kỳ thi tiếng Trung chính thức. Khóa học theo các cấp độ HSK 3.0 hiện hành, mỗi cấp độ tiếp nối cấp trước. Chạm vào một từ để xem nghĩa.',
-    method: 'Xem một bài học diễn ra thế nào',
+    method: 'Xem một chủ đề diễn ra thế nào',
     stairLabel: 'từ',
     state: 'Có sẵn',
     items: [
@@ -41,7 +41,7 @@ const vi: DocCopy = {
     ask: 'hỏi',
     set: 'Mỗi câu hỏi một chữ',
     items: [
-      ['Tôi có cần biết tiếng Trung trước không?', 'Không. Bài học đầu tiên bắt đầu với pinyin và những lời chào đầu tiên. Mỗi từ đều được giới thiệu trước khi xuất hiện trong bài tập.', 'không'],
+      ['Tôi có cần biết tiếng Trung trước không?', 'Không. Chủ đề đầu tiên bắt đầu với pinyin và những lời chào đầu tiên. Mỗi từ đều được giới thiệu trước khi xuất hiện trong bài tập.', 'số không'],
       ['Khóa học có miễn phí không?', 'Có. Tất cả chủ đề, bài kiểm tra và phần ôn tập đều miễn phí, từ từ đầu tiên đến HSK 6. Bài tập AI có giới hạn mỗi ngày; bạn có thể xem một video ngắn để làm thêm. Pro là tùy chọn, có thêm các tiện ích như bỏ quảng cáo và bài thi thử HSK.', 'miễn phí'],
       ['HSK là gì?', 'Đây là kỳ thi tiếng Trung chính thức. Kỳ thi có nhiều cấp độ, mỗi cấp độ gồm danh sách từ vựng và ngữ pháp. Khóa học theo các danh sách đó để bạn học những gì thực sự được dùng.', 'kỳ thi'],
       ['Khóa học có giúp tôi chuẩn bị cho kỳ thi HSK không?', 'Khóa học dạy từ vựng và ngữ pháp của từng cấp độ, mỗi chủ đề kết thúc bằng bài kiểm tra có dạng tương tự. Để thi thật, bạn cũng nên luyện đề các năm trước.', 'chuẩn bị'],
@@ -49,7 +49,7 @@ const vi: DocCopy = {
       ['Tôi có cần kết nối Internet không?', 'Phần lớn khóa học không cần mạng. Hội thoại AI và nhận dạng giọng nói cần có kết nối.', 'kết nối mạng'],
       ['Mỗi ngày nên học bao lâu?', 'Mười đến hai mươi phút là đủ: một bài học và phần ôn tập. Học một chút mỗi ngày hiệu quả hơn học thật nhiều mỗi tuần một lần.', 'mỗi ngày'],
       ['Nếu đổi điện thoại thì sao?', 'Tiến độ học được lưu trên điện thoại. Hãy xuất bản sao lưu trong phần cài đặt rồi nhập vào điện thoại mới.', 'đổi'],
-      ['Có phiên bản iPhone không?', 'Hiện chưa có. SuperHSK chỉ dành cho Android.', 'Apple'],
+      ['Có phiên bản iPhone không?', 'Hiện chưa có. SuperHSK chỉ dành cho Android.', 'quả táo'],
       ['Tôi phát hiện lỗi. Báo cho các bạn thế nào?', 'Mỗi bài tập đều có nút báo sự cố và nội dung bài tập sẽ được gửi kèm. Bạn cũng có thể viết cho chúng tôi qua {mail}.', 'sai, lỗi'],
     ],
   },
