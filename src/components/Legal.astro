@@ -1,26 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
-import { EMAIL, type Lang } from '../i18n';
-import Owner from './Owner.astro';
+import { EMAIL, type DocLang as Lang } from '../i18n';
 import { HSK_NOTICE } from '../legal';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const lssi = 'https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758#a10';
 
 const L = {
   en: {
     title: 'Legal notice — SuperHSK',
     h1: 'Legal notice',
     updated: 'Last updated on 21 November 2026.',
-    description: 'SuperHSK ownership, trademarks and third-party credits.',
-    ownerTitle: 'Owner',
-    disclosure: 'Owner information under Article 10 of Spain’s Law 34/2002 on Information Society Services and Electronic Commerce (LSSI-CE).',
-    owner: ['The owner is ', ' (tax ID ', '), based at ', ', Spain.'],
-    activity: 'The owner develops the SuperHSK app and this informational website.',
-    contact: 'You can contact the owner at',
+    description: 'SuperHSK intellectual property, trademarks and third-party credits.',
     ipTitle: 'Intellectual property',
-    ip: 'The code, design and original content of the SuperHSK app and website belong to the owner. Third-party materials are subject to their own licences.',
+    ip: 'The code, design and original content of the SuperHSK app and website belong to their developer. Third-party materials are subject to their own licences.',
     trademarks: 'Trademarks',
     googlePlay: 'Google Play and the Google Play logo are trademarks of Google LLC.',
     credits: 'Credits and licences',
@@ -31,14 +24,9 @@ const L = {
     title: 'Aviso legal — SuperHSK',
     h1: 'Aviso legal',
     updated: 'Actualizado el 21 de noviembre de 2026.',
-    description: 'Titularidad, marcas y créditos de terceros de SuperHSK.',
-    ownerTitle: 'Titular',
-    disclosure: 'Datos del titular conforme al artículo 10 de la Ley 34/2002 de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE).',
-    owner: ['El titular es ', ' (NIF ', '), con domicilio en ', ', España.'],
-    activity: 'El titular desarrolla la app SuperHSK y esta web informativa.',
-    contact: 'Puedes contactar con el titular en',
+    description: 'Propiedad intelectual, marcas y créditos de terceros de SuperHSK.',
     ipTitle: 'Propiedad intelectual',
-    ip: 'El código, el diseño y el contenido propio de la app SuperHSK y de esta web pertenecen al titular. Los materiales de terceros se rigen por sus propias licencias.',
+    ip: 'El código, el diseño y el contenido propio de la app SuperHSK y de esta web pertenecen a su desarrollador. Los materiales de terceros se rigen por sus propias licencias.',
     trademarks: 'Marcas',
     googlePlay: 'Google Play y el logotipo de Google Play son marcas de Google LLC.',
     credits: 'Créditos y licencias',
@@ -58,15 +46,13 @@ const credits = [
   ['Hanzi Writer', 'https://github.com/chanind/hanzi-writer', 'MIT'],
   ['GSAP', 'https://gsap.com/standard-license/', lang === 'en' ? 'GreenSock standard “no charge” licence' : 'licencia estándar gratuita de GreenSock'],
   ['Lenis', 'https://github.com/darkroomengineering/lenis', 'MIT'],
+  [lang === 'en' ? 'Background: Streams and Mountains without End (China, c. 1100–1150), Cleveland Museum of Art' : 'Fondo: Streams and Mountains without End (China, h. 1100–1150), Cleveland Museum of Art', 'https://clevelandart.org/art/1953.126', 'CC0'],
 ];
 ---
 <Base lang={lang} title={L.title} description={L.description} page="legal" noindex>
   <main class="doc">
     <h1>{L.h1}</h1>
     <p class="updated">{L.updated}</p>
-    <h2>{L.ownerTitle}</h2>
-    <p>{L.owner[0]}<Owner field="name" />{L.owner[1]}<Owner field="id" />{L.owner[2]}<Owner field="address" />{L.owner[3]} {L.activity} {L.contact} <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
-    <p><a href={lssi}>{L.disclosure}</a></p>
     <h2>{L.ipTitle}</h2>
     <p>{L.ip}</p>
     <h2>{L.trademarks}</h2>

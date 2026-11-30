@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { EMAIL, routes, url, type Lang } from '../i18n';
-import Owner from './Owner.astro';
+import { EMAIL, route, url, type DocLang as Lang } from '../i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -16,7 +15,7 @@ const P = {
     updated: 'Last updated on 25 November 2026.',
     summary: 'SuperHSK has no accounts and no analytics. Your progress is stored only on your phone. Data leaves your phone only when you use a feature that needs it — AI exercises, speech recognition, showing an ad, or sending us a message — and only what that feature needs.',
     controllerTitle: 'Who we are',
-    controller: ['SuperHSK is an app for learning Chinese. The data controller is ', '. Their full details are in the ', 'legal notice', '.'],
+    controller: 'SuperHSK is an app for learning Chinese, made by an independent developer in Spain, who is the data controller.',
     contact: 'For any question about this policy, write to',
     localTitle: 'Data stored on your phone',
     localData: 'Your course progress, reviews, settings and statistics are stored only on your device. We cannot see them. If you export a backup, the file is saved where you choose and is not sent to us; if you send it with another app (email, a chat, a cloud drive), it goes only where you send it. If you turn on “Save to my Google account”, a copy of your progress is kept in a hidden folder of your own Google Drive that only this app can open; it goes from your phone to Google directly, we never receive it, and you can stop and delete that copy in Settings. Uninstalling the app or clearing its data deletes everything on the device.',
@@ -54,7 +53,7 @@ const P = {
     updated: 'Actualizada el 25 de noviembre de 2026.',
     summary: 'SuperHSK no tiene cuentas ni analítica. Tu progreso se guarda solo en tu móvil. Los datos solo salen del móvil cuando usas una función que los necesita —ejercicios con IA, reconocimiento de voz, mostrar un anuncio o enviarnos un mensaje— y solo lo que esa función necesita.',
     controllerTitle: 'Quiénes somos',
-    controller: ['SuperHSK es una app para aprender chino. El responsable del tratamiento es ', '. Sus datos completos están en el ', 'aviso legal', '.'],
+    controller: 'SuperHSK es una app para aprender chino, hecha por un desarrollador independiente en España, que es el responsable del tratamiento.',
     contact: 'Para cualquier duda sobre esta política, escribe a',
     localTitle: 'Datos guardados en tu móvil',
     localData: 'Tu progreso del curso, los repasos, los ajustes y las estadísticas se guardan solo en tu dispositivo. Nosotros no podemos verlos. Si exportas una copia de seguridad, el archivo se guarda donde elijas y no nos llega; si la envías con otra app (correo, un chat, una nube), solo va adonde la envíes. Si activas «Guardar en mi cuenta de Google», se guarda una copia de tu progreso en una carpeta oculta de tu propio Google Drive que solo puede abrir esta app; va de tu móvil a Google directamente, nosotros nunca la recibimos, y puedes dejar de guardar y borrar esa copia en Ajustes. Desinstalar la app o borrar sus datos elimina todo lo que hay en el dispositivo.',
@@ -94,7 +93,7 @@ const P = {
     <p class="updated">{P.updated}</p>
     <p class="summary">{P.summary}</p>
     <h2>{P.controllerTitle}</h2>
-    <p>{P.controller[0]}<Owner field="name" />{P.controller[1]}<a href={url(routes[lang].legal)}>{P.controller[2]}</a>{P.controller[3]} {P.contact} <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+    <p>{P.controller} {P.contact} <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
     <h2>{P.localTitle}</h2>
     <p>{P.localData}</p>
     <h2>{P.outTitle}</h2>
