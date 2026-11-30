@@ -57,6 +57,7 @@ const en = {
     ],
   },
   final: { title: 'Start with 你好.', lead: 'From your first word to HSK 6, a few minutes a day. Coming soon to Google Play.' },
+  intro: { skip: 'Skip intro' },
   nav: { home: 'Home', method: 'Method', levels: 'Levels', faq: 'Questions' },
   footer: { privacy: 'Privacy', terms: 'Terms', legal: 'Legal notice', contact: 'Contact', top: 'Back to top' },
 };

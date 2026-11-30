@@ -10,6 +10,7 @@ import '../styles/pages.css';
 import '../styles/motion.css';
 import '../styles/app.css';
 import '../styles/effects.css';
+import '../styles/cinema.css';
 import { ClientRouter } from 'astro:transitions';
 import Scenery from '../components/Scenery.astro';
 import { copy } from '../copy';
@@ -45,6 +46,13 @@ const homes = Object.fromEntries(LANGS.filter((l) => l !== 'en').map((l) => [l, 
       } catch {}
     </script>
   )}
+  {page === 'home' && (
+    <script is:inline>
+      try {
+        if (!sessionStorage.getItem('superhsk-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('cine-playing');
+      } catch {}
+    </script>
+  )}
   <title>{title}</title>
   <meta name="description" content={description} />
   {noindex && <meta name="robots" content="noindex, noarchive" />}
@@ -58,7 +66,7 @@ const homes = Object.fromEntries(LANGS.filter((l) => l !== 'en').map((l) => [l, 
   <link rel="preload" as="image" href={url('fondo-1200.webp')} media="(min-height: 821px)" />
   <ClientRouter />
 </head>
-<body>
+<body class={page === 'home' ? 'home' : undefined}>
   <Scenery />
   <header class="bar">
     <a class="mark" href={home}><span class="seal" aria-hidden="true">汉</span>SuperHSK</a>

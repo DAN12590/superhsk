@@ -1,0 +1,60 @@
+/* ——— the home page opening (Cinema.astro, scripts/cinema) ——— */
+body.home > header.bar { position: absolute; inset: 0 0 auto; z-index: 6; }
+.cinema {
+  position: relative; z-index: 1; height: calc(100vh + 140vh); height: calc(100svh + 140vh);
+  /* The next sections rise over the last of the mist instead of waiting for it to scroll away. */
+  margin-bottom: -50vh; margin-bottom: -50svh;
+}
+.cinema ~ * { position: relative; z-index: 2; }
+.cine-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.cine-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.hero-text, .hero-phone { will-change: transform, opacity; transform-origin: 50% 60%; }
+@media (prefers-reduced-motion: reduce) {
+  .cinema { height: auto; margin-bottom: 0; }
+  .cine-stage { position: relative; height: auto; min-height: 100svh; }
+}
+/* A brush line that runs down: keep scrolling. */
+.cine-hint {
+  position: absolute; left: 50%; bottom: 3vh; z-index: 3; width: 2px; height: 56px; translate: -50% 0;
+  background: linear-gradient(var(--ink), transparent); opacity: 0; transition: opacity 0.6s 1.2s;
+  mask: linear-gradient(#000, #000) 0 0 / 100% 40% no-repeat; animation: hint 2.2s ease-in-out infinite;
+}
+.cinema.ready .cine-hint { opacity: 0.7; }
+@keyframes hint { from { mask-position: 0 -40%; } to { mask-position: 0 160%; } }
+.cinema .hero {
+  position: relative; z-index: 2; min-height: 100vh; min-height: 100svh;
+  padding-top: clamp(110px, 14vh, 160px);
+}
+@media (max-width: 900px) { .cinema .hero { padding-top: 150px; } }
+.cinema .hero .lead { color: color-mix(in srgb, var(--ink) 78%, transparent); }
+.cinema .chips li { background: color-mix(in srgb, var(--paper) 82%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--jade) 25%, transparent); }
+
+/* The intro's writing, seal and name, over the landscape. */
+.cine-intro {
+  position: absolute; inset: 0 0 auto; height: 100vh; height: 100svh; z-index: 4;
+  display: grid; place-content: center; justify-items: center; gap: 2vh;
+  pointer-events: none; visibility: hidden;
+}
+.cine-char { width: min(50vh, 66vw); height: min(50vh, 66vw); margin-top: -12vh; overflow: visible; }
+.cine-ink { fill: none; stroke: var(--ink); stroke-width: 230; stroke-linecap: round; stroke-linejoin: round; }
+.cine-sign { display: flex; align-items: center; gap: 18px; }
+.cine-seal {
+  width: clamp(54px, 7vh, 72px); height: clamp(54px, 7vh, 72px); display: grid; place-items: center;
+  background: var(--seal); color: var(--on-seal); border-radius: 6px; opacity: 0;
+  font: 700 clamp(32px, 4.4vh, 44px)/1 'Noto Serif SC', serif;
+}
+.cine-name {
+  font-size: clamp(2.4rem, 6vh, 4rem); font-weight: 700; letter-spacing: -0.04em; color: var(--ink);
+  opacity: 0;
+}
+.cine-skip {
+  position: fixed; right: clamp(16px, 3vw, 32px); bottom: clamp(16px, 3vw, 32px); z-index: 50;
+  padding: 10px 18px; border: 0; border-radius: 999px; cursor: pointer; font-size: 0.95rem; font-weight: 600;
+  background: color-mix(in srgb, var(--paper) 70%, transparent); color: var(--ink);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 18%, transparent); backdrop-filter: blur(8px);
+}
+.cine-skip[hidden] { display: none; }
+
+/* While the intro plays, the page waits behind it. */
+html.cine-playing .cinema .hero, html.cine-playing body > header.bar { visibility: hidden; }
+html.cine-playing .totop { visibility: hidden; }

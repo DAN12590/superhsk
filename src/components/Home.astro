@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Build from './Build.astro';
+import Cinema from './Cinema.astro';
 import Tour from './Tour.astro';
 import PlayBadge from './PlayBadge.astro';
 import { copy } from '../copy';
@@ -21,6 +22,7 @@ const contours = ['M10 10 L190 10', 'M10 50 L190 10', 'M10 70 C50 98 95 98 190 3
 ---
 <Base lang={lang} title={t.title} description={t.description} page="home">
   <main>
+    <Cinema lang={lang}>
     <section class="hero">
       <div class="hero-text">
         <h1>{t.hero.title}</h1>
@@ -37,6 +39,7 @@ const contours = ['M10 10 L190 10', 'M10 50 L190 10', 'M10 70 C50 98 95 98 190 3
         </div>
       </div>
     </section>
+    </Cinema>
 
     <div class="ribbon" aria-hidden="true">
       <div class="ribbon-track">
@@ -133,6 +136,7 @@ const contours = ['M10 10 L190 10', 'M10 50 L190 10', 'M10 70 C50 98 95 98 190 3
 </Base>
 
 <script>
+  import '../scripts/cinema/intro';
   import HanziWriter from 'hanzi-writer';
   import gsap from 'gsap';
 

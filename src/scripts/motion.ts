@@ -22,11 +22,11 @@ let ctx: gsap.Context | null = null;
 
 /** Headings rise out of a mask, line by line. */
 function headings() {
-  const hero = document.querySelector<HTMLElement>('.hero h1, .intro h1');
+  const hero = document.querySelector<HTMLElement>('.intro h1'); // the home hero comes in with the intro (cinema/intro.ts)
   if (hero) {
     const split = SplitText.create(hero, { type: 'lines', mask: 'lines' });
     gsap.from(split.lines, { yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: 0.09, delay: 0.1 });
-    gsap.from('.hero .lead, .hero .playbadge, .hero .chips, .intro .lead', { autoAlpha: 0, y: 16, duration: 0.9, ease: 'power3.out', delay: 0.45, stagger: 0.08 });
+    gsap.from('.intro .lead', { autoAlpha: 0, y: 16, duration: 0.9, ease: 'power3.out', delay: 0.45, stagger: 0.08 });
   }
   document.querySelectorAll<HTMLElement>('.head h2, .build-copy h2, .lv-head h2').forEach((h) => {
     const split = SplitText.create(h, { type: 'lines', mask: 'lines' });
@@ -93,13 +93,23 @@ function tour() {
   });
 }
 
-/** The two phones in the hero drift apart a little as the page leaves. */
-function heroPhones() {
-  const back = document.querySelector('.hero-phone .back');
-  if (!back) return;
-  gsap.from('.hero-phone .phone', { y: 60, autoAlpha: 0, duration: 1.2, ease: 'expo.out', stagger: 0.12, delay: 0.3 });
-  gsap.to(back, { rotate: -14, xPercent: -10, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-  gsap.to('.hero-phone .phone:not(.back)', { rotate: 6, yPercent: -6, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+/**
+ * Each section arrives like a slide: it comes up out of the depth (smaller and fainter) and
+ * settles as it reaches the middle of the screen, then sinks back a little as it leaves.
+ * Pinned sections move their inner parts, since a transformed parent would break the pin.
+ */
+function slides() {
+  if (!document.querySelector('.cinema')) return; // only the home page; the other pages stay as they were
+  const parts = gsap.utils.toArray<HTMLElement>('.block > *, .ribbon, .tour-text, .tour-phone, .build-copy, .build-row, .final');
+  parts.forEach((el) => {
+    const phone = el.matches('.tour-phone, .final');
+    gsap.fromTo(el,
+      { autoAlpha: 0, y: phone ? 120 : 80, scale: phone ? 0.82 : 0.92, rotateX: phone ? 12 : 6, transformPerspective: 1200, transformOrigin: '50% 100%' },
+      { autoAlpha: 1, y: 0, scale: 1, rotateX: 0, ease: 'power2.out',
+        scrollTrigger: { trigger: el, start: 'top 98%', end: `top ${phone ? 50 : 60}%`, scrub: 0.6 } });
+    if (el.closest('.tour, .build')) return;
+    gsap.to(el, { scale: 0.96, autoAlpha: 0.25, ease: 'none', scrollTrigger: { trigger: el, start: 'bottom 30%', end: 'bottom -5%', scrub: 0.6 } });
+  });
 }
 
 /** Numbers count up when they come into view. */
@@ -173,6 +183,6 @@ document.addEventListener('astro:page-load', () => {
   if (reduced()) return;
   smoothScroll();
   lenis?.scrollTo(0, { immediate: true });
-  ctx = gsap.context(() => { headings(); heroPhones(); ribbon(); tour(); stats(); build(); lists(); stairs(); });
+  ctx = gsap.context(() => { headings(); ribbon(); slides(); tour(); stats(); build(); lists(); stairs(); });
   document.fonts.ready.then(() => ScrollTrigger.refresh());
 });
