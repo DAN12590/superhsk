@@ -14,12 +14,11 @@ export const url = (path = '') => `${import.meta.env.BASE_URL.replace(/\/$/, '')
 export const docLang = (lang: Lang): DocLang => DOC_LANGS.find((locale) => locale === lang) ?? 'en';
 
 const spanishDocs = { method: 'es/metodo/', levels: 'es/niveles/', faq: 'es/preguntas/' };
-const spanishLegal = { privacy: 'es/privacidad/', terms: 'es/terminos/', legal: 'es/aviso-legal/' };
 
 /** Where a page lives for a language. */
 export function route(lang: Lang, page: Page) {
   if (page === 'home') return lang === 'en' ? '' : `${lang}/`;
-  if (page === 'privacy' || page === 'terms' || page === 'legal') return lang === 'es' ? spanishLegal[page] : `${page}/`;
+  if (page === 'privacy' || page === 'terms' || page === 'legal') return `${page}/`;
 
   const locale = docLang(lang);
   if (locale === 'es') return spanishDocs[page];
@@ -29,9 +28,9 @@ export function route(lang: Lang, page: Page) {
 /** The language each page is written in, for `lang` and hreflang. */
 export function pageLangs(page: Page): readonly Lang[] {
   if (page === 'home') return LANGS;
-  if (page === 'privacy' || page === 'terms' || page === 'legal') return ['en', 'es'];
+  if (page === 'privacy' || page === 'terms' || page === 'legal') return ['en'];
   return DOC_LANGS;
 }
 
 /** The pages in the header menu, in order. */
-export const NAV = ['home', 'method', 'levels', 'faq', 'privacy'] as const;
+export const NAV = ['home', 'method', 'levels', 'faq'] as const;

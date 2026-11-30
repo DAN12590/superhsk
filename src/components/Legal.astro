@@ -1,62 +1,43 @@
 ---
 import Base from '../layouts/Base.astro';
-import { EMAIL, type DocLang as Lang } from '../i18n';
 import { HSK_NOTICE } from '../legal';
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
-
 const L = {
-  en: {
-    title: 'Legal notice — SuperHSK',
-    h1: 'Legal notice',
-    updated: 'Last updated on 21 November 2026.',
-    description: 'SuperHSK intellectual property, trademarks and third-party credits.',
-    ipTitle: 'Intellectual property',
-    ip: 'The code, design and original content of the SuperHSK app and website belong to their developer. Third-party materials are subject to their own licences.',
-    trademarks: 'Trademarks',
-    googlePlay: 'Google Play and the Google Play logo are trademarks of Google LLC.',
-    credits: 'Credits and licences',
-    linksTitle: 'External links',
-    links: 'The owners of linked websites are responsible for their content, availability and privacy practices.',
-  },
-  es: {
-    title: 'Aviso legal — SuperHSK',
-    h1: 'Aviso legal',
-    updated: 'Actualizado el 21 de noviembre de 2026.',
-    description: 'Propiedad intelectual, marcas y créditos de terceros de SuperHSK.',
-    ipTitle: 'Propiedad intelectual',
-    ip: 'El código, el diseño y el contenido propio de la app SuperHSK y de esta web pertenecen a su desarrollador. Los materiales de terceros se rigen por sus propias licencias.',
-    trademarks: 'Marcas',
-    googlePlay: 'Google Play y el logotipo de Google Play son marcas de Google LLC.',
-    credits: 'Créditos y licencias',
-    linksTitle: 'Enlaces externos',
-    links: 'Los titulares de las webs enlazadas son responsables de su contenido, su disponibilidad y sus prácticas de privacidad.',
-  },
-}[lang];
+  title: 'Legal notice — SuperHSK',
+  h1: 'Legal notice',
+  updated: 'Last updated on 21 November 2026.',
+  description: 'SuperHSK intellectual property, trademarks and third-party credits.',
+  ipTitle: 'Intellectual property',
+  ip: 'The code, design and original content of the SuperHSK app and website belong to their developer. Third-party materials are subject to their own licences.',
+  trademarks: 'Trademarks',
+  googlePlay: 'Google Play and the Google Play logo are trademarks of Google LLC.',
+  credits: 'Credits and licences',
+  linksTitle: 'External links',
+  links: 'The owners of linked websites are responsible for their content, availability and privacy practices.',
+};
 
 const credits = [
   ['CC-CEDICT (MDBG)', 'https://www.mdbg.net/chinese/dictionary?page=cc-cedict', 'CC BY-SA 4.0'],
   ['complete-hsk-vocabulary (drkameleon)', 'https://github.com/drkameleon/complete-hsk-vocabulary', 'MIT'],
   ['hsk-vocab-es (nar-ran)', 'https://github.com/nar-ran/hsk-vocab-es', 'MIT'],
-  ['Make Me a Hanzi (Shaunak Kishore)', 'https://github.com/skishore/makemeahanzi/blob/master/COPYING', lang === 'en' ? 'LGPL and Arphic Public License' : 'LGPL y Arphic Public License'],
+  ['Make Me a Hanzi (Shaunak Kishore)', 'https://github.com/skishore/makemeahanzi/blob/master/COPYING', 'LGPL and Arphic Public License'],
   ['Tatoeba', 'https://tatoeba.org/en/terms_of_use', 'CC BY 2.0 FR'],
   ['Schibsted Grotesk', 'https://fontsource.org/fonts/schibsted-grotesk/about', 'SIL Open Font License 1.1'],
   ['Noto Serif SC', 'https://fontsource.org/fonts/noto-serif-sc/about', 'SIL Open Font License 1.1'],
   ['Hanzi Writer', 'https://github.com/chanind/hanzi-writer', 'MIT'],
-  ['GSAP', 'https://gsap.com/standard-license/', lang === 'en' ? 'GreenSock standard “no charge” licence' : 'licencia estándar gratuita de GreenSock'],
+  ['GSAP', 'https://gsap.com/standard-license/', 'GreenSock standard “no charge” licence'],
   ['Lenis', 'https://github.com/darkroomengineering/lenis', 'MIT'],
-  [lang === 'en' ? 'Background: Streams and Mountains without End (China, c. 1100–1150), Cleveland Museum of Art' : 'Fondo: Streams and Mountains without End (China, h. 1100–1150), Cleveland Museum of Art', 'https://clevelandart.org/art/1953.126', 'CC0'],
+  ['Background: Streams and Mountains without End (China, c. 1100–1150), Cleveland Museum of Art', 'https://clevelandart.org/art/1953.126', 'CC0'],
 ];
 ---
-<Base lang={lang} title={L.title} description={L.description} page="legal" noindex>
+<Base lang="en" title={L.title} description={L.description} page="legal" noindex>
   <main class="doc">
     <h1>{L.h1}</h1>
     <p class="updated">{L.updated}</p>
     <h2>{L.ipTitle}</h2>
     <p>{L.ip}</p>
     <h2>{L.trademarks}</h2>
-    <p>{HSK_NOTICE[lang]}</p>
+    <p>{HSK_NOTICE}</p>
     <p>{L.googlePlay}</p>
     <h2 id="credits">{L.credits}</h2>
     <ul>

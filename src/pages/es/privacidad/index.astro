@@ -1,4 +1,17 @@
 ---
-import Privacy from '../../../components/Privacy.astro';
+import { route, url } from '../../../i18n';
+
+const target = url(route('en', 'privacy'));
+const canonical = new URL(target, Astro.site ?? Astro.url);
 ---
-<Privacy lang="es" />
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>SuperHSK</title>
+    <meta http-equiv="refresh" content={'0; url=' + target} />
+    <link rel="canonical" href={canonical.href} />
+    <meta name="robots" content="noindex" />
+  </head>
+  <body><a href={target}>{target}</a></body>
+</html>
