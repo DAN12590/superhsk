@@ -35,6 +35,21 @@ const NAMES: Record<Lang, string> = { en: 'English', es: 'Español', pt: 'Portug
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script is:inline>
+    // Browsers may keep a page for ten minutes (GitHub Pages), and after a deploy a kept page names
+    // style and script files that no longer exist. If one fails, reload the page once, fresh.
+    addEventListener('error', (e) => {
+      const el = e.target;
+      const src = el && (el.href || el.src);
+      if (!src || !/\/_astro\//.test(src)) return;
+      try {
+        const key = 'superhsk-fresh:' + location.pathname;
+        if (Date.now() - Number(sessionStorage.getItem(key) || 0) < 60000) return;
+        sessionStorage.setItem(key, String(Date.now()));
+      } catch { return; }
+      location.reload();
+    }, true);
+  </script>
   {lang === 'en' && (
     <script is:inline define:vars={{ here }}>
       try {
@@ -106,6 +121,16 @@ const NAMES: Record<Lang, string> = { en: 'English', es: 'Español', pt: 'Portug
   <script>import "../scripts/motion.ts";</script>
   <script>
     try { sessionStorage.setItem('superhsk-in', '1'); } catch { /* private mode */ }
+    // Moving around with the header, ask the server whether the next page changed before using the
+    // browser's copy: a copy from before a deploy names style files that are gone, and the page
+    // would come out without its styles.
+    document.addEventListener('astro:before-preparation', (e) => {
+      const load = e.loader;
+      e.loader = async () => {
+        try { await fetch(e.to.href, { cache: 'no-cache', signal: e.signal }); } catch { /* offline: use the copy */ }
+        await load();
+      };
+    });
     // A language picked in the footer wins over the browser's the next time.
     document.addEventListener('click', (e) => {
       const l = (e.target as HTMLElement).closest<HTMLElement>('.langs a')?.dataset.lang;
