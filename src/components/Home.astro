@@ -3,19 +3,19 @@ import Base from '../layouts/Base.astro';
 import Build from './Build.astro';
 import Tour from './Tour.astro';
 import PlayBadge from './PlayBadge.astro';
-import { common, copy, routes, url, type Lang } from '../i18n';
+import { copy } from '../copy';
+import { url, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = copy[lang];
 const word = ['学', '中', '文'];
-const es = lang === 'es';
-const ribbon: [string, string, string][] = [
-  ['你好', 'nǐ hǎo', es ? 'hola' : 'hello'], ['谢谢', 'xièxie', es ? 'gracias' : 'thank you'], ['朋友', 'péngyou', es ? 'amigo' : 'friend'],
-  ['咖啡', 'kāfēi', es ? 'café' : 'coffee'], ['学习', 'xuéxí', es ? 'estudiar' : 'to study'], ['今天', 'jīntiān', es ? 'hoy' : 'today'],
-  ['喜欢', 'xǐhuan', es ? 'gustar' : 'to like'], ['中国', 'Zhōngguó', es ? 'China' : 'China'], ['旅游', 'lǚyóu', es ? 'viajar' : 'to travel'],
-  ['加油', 'jiāyóu', es ? '¡ánimo!' : 'go for it!'],
+const words: [string, string][] = [
+  ['你好', 'nǐ hǎo'], ['谢谢', 'xièxie'], ['朋友', 'péngyou'], ['咖啡', 'kāfēi'], ['学习', 'xuéxí'],
+  ['今天', 'jīntiān'], ['喜欢', 'xǐhuan'], ['中国', 'Zhōngguó'], ['旅游', 'lǚyóu'], ['加油', 'jiāyóu'],
 ];
+const tones = [['mā', '妈'], ['má', '麻'], ['mǎ', '马'], ['mà', '骂']];
+const shot = (name: string) => url(`shots/${lang}/${name}.webp`);
 // Chao tone letters on a 1–5 scale, drawn left to right: 55, 35, 214, 51.
 const contours = ['M10 10 L190 10', 'M10 50 L190 10', 'M10 70 C50 98 95 98 190 30', 'M10 10 L190 90'];
 ---
@@ -26,30 +26,36 @@ const contours = ['M10 10 L190 10', 'M10 50 L190 10', 'M10 70 C50 98 95 98 190 3
         <h1>{t.hero.title}</h1>
         <p class="lead">{t.hero.lead}</p>
         <PlayBadge lang={lang} />
-        <p class="status">{common[lang].status}</p>
+        <ul class="chips">{t.hero.chips.map((c) => <li>{c}</li>)}</ul>
       </div>
       <div class="hero-phone">
         <div class="phone">
-          <img class="shot on" src={url(`shots/${lang}/${lang === 'en' ? 'today' : 'lesson'}.webp`)} alt="" width="720" height="1600" fetchpriority="high" />
+          <img class="shot on" src={shot('wordcard')} alt="" width="720" height="1280" fetchpriority="high" />
         </div>
         <div class="phone back" aria-hidden="true">
-          <img class="shot on" src={url(`shots/${lang}/word.webp`)} alt="" width="720" height="1600" />
+          <img class="shot on" src={shot('writing')} alt="" width="720" height="1280" />
         </div>
       </div>
     </section>
 
     <div class="ribbon" aria-hidden="true">
       <div class="ribbon-track">
-        {[0, 1].map(() => ribbon.map(([hz, py, mn]) => <span class="rw"><b lang="zh-CN">{hz}</b><i>{py}</i><em>{mn}</em></span>))}
+        {[0, 1].map(() => words.map(([hz, py], i) => <span class="rw"><b lang="zh-CN">{hz}</b><i>{py}</i><em>{t.ribbon[i]}</em></span>))}
       </div>
     </div>
 
     <Tour lang={lang} />
 
-    <section class="stats" aria-label={t.stats.label}>
-      {t.stats.items.map(([n, label]) => (
-        <div class="stat"><span class="num" data-to={n}>{n}</span><span class="lbl">{label}</span></div>
-      ))}
+    <section class="block free">
+      <div class="head">
+        <h2>{t.free.title}</h2>
+        <p>{t.free.text}</p>
+      </div>
+      <div class="stats" aria-label={t.stats.label}>
+        {t.stats.items.map(([n, label]) => (
+          <div class="stat"><span class="num" data-to={n}>{n}</span><span class="lbl">{label}</span></div>
+        ))}
+      </div>
     </section>
 
     <section class="block try">
@@ -57,7 +63,7 @@ const contours = ['M10 10 L190 10', 'M10 50 L190 10', 'M10 70 C50 98 95 98 190 3
         <h2>{t.try.title}</h2>
         <p>{t.try.lead}</p>
       </div>
-      <figure class="sheet" aria-label={t.hero.caption}>
+      <figure class="sheet" aria-label={t.try.caption}>
         <div class="row">
           {word.map((hz) => (
             <div class="cell big">
@@ -67,14 +73,12 @@ const contours = ['M10 10 L190 10', 'M10 50 L190 10', 'M10 70 C50 98 95 98 190 3
           <div class="cell big turn"><div class="quiz" data-char="学"></div></div>
         </div>
         <figcaption>
-          <span class="say" data-done={t.hero.done}>{t.hero.caption}</span>
-          <span class="prompt" role="status" data-text={t.hero.yourTurn}></span>
-          <button class="again" type="button" hidden>{t.hero.again}</button>
+          <span class="say" data-done={t.try.done}>{t.try.caption}</span>
+          <span class="prompt" role="status" data-text={t.try.yourTurn}></span>
+          <button class="again" type="button" hidden>{t.try.again}</button>
         </figcaption>
       </figure>
     </section>
-
-    <Build lang={lang} />
 
     <section class="block tones">
       <div class="head">
@@ -88,36 +92,41 @@ const contours = ['M10 10 L190 10', 'M10 50 L190 10', 'M10 70 C50 98 95 98 190 3
           <circle class="dot" r="6" cx="-20" cy="-20" />
         </svg>
         <div class="keys">
-          {t.tones.items.map((item, i) => (
+          {tones.map(([py, hz], i) => (
             <button type="button" class="key" data-tone={i + 1} data-audio={url(`audio/ma${i + 1}.mp3`)}>
-              <span class="py">{item.py}</span>
-              <span class="hz">{item.hz}</span>
-              <span class="mn">{item.meaning}</span>
+              <span class="py">{py}</span>
+              <span class="hz">{hz}</span>
+              <span class="mn">{t.tones.meanings[i]}</span>
             </button>
           ))}
         </div>
       </div>
     </section>
 
-    <section class="block privacy">
+    <Build lang={lang} />
+
+    <section class="block questions">
       <div class="head">
-        <h2>{t.privacy.title}</h2>
+        <h2>{t.faq.title}</h2>
       </div>
-      <div class="notes">
-        {t.privacy.items.map((line) => <p>{line}</p>)}
-        <a href={url(routes[lang].privacy)}>{t.privacy.link}</a>
+      <div class="qa">
+        {t.faq.items.map(([q, a]) => (
+          <details>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
       </div>
     </section>
 
-    <section class="final">
+    <section class="final" id="download">
       <div class="final-text">
         <h2>{t.final.title}</h2>
         <p>{t.final.lead}</p>
         <PlayBadge lang={lang} />
-        <a class="more" href={url(routes[lang].method)}>{t.app.more}</a>
       </div>
       <div class="phone final-phone">
-        <img class="shot on" src={url(`shots/${lang}/write.webp`)} alt="" width="720" height="1600" loading="lazy" />
+        <img class="shot on" src={shot('roleplay')} alt="" width="720" height="1280" loading="lazy" />
       </div>
     </section>
   </main>

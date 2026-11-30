@@ -2,8 +2,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
-import { startHalftone } from './halftone';
-import { startDragon } from './dragon';
+import { startScenery } from './scenery';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -27,7 +26,7 @@ function headings() {
   if (hero) {
     const split = SplitText.create(hero, { type: 'lines', mask: 'lines' });
     gsap.from(split.lines, { yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: 0.09, delay: 0.1 });
-    gsap.from('.hero .lead, .hero .playbadge, .hero .status, .intro .lead', { autoAlpha: 0, y: 16, duration: 0.9, ease: 'power3.out', delay: 0.45, stagger: 0.08 });
+    gsap.from('.hero .lead, .hero .playbadge, .hero .chips, .intro .lead', { autoAlpha: 0, y: 16, duration: 0.9, ease: 'power3.out', delay: 0.45, stagger: 0.08 });
   }
   document.querySelectorAll<HTMLElement>('.head h2, .build-copy h2, .lv-head h2').forEach((h) => {
     const split = SplitText.create(h, { type: 'lines', mask: 'lines' });
@@ -103,18 +102,6 @@ function heroPhones() {
   gsap.to('.hero-phone .phone:not(.back)', { rotate: 6, yPercent: -6, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 }
 
-/** Faint characters behind the page drift at their own speed. */
-function backdrop() {
-  // One character per screen of page, so short pages are not crowded.
-  const glyphs = [...document.querySelectorAll<HTMLElement>('.bg-glyph')];
-  const room = Math.max(2, Math.round(document.documentElement.scrollHeight / innerHeight));
-  glyphs.forEach((g, i) => { g.hidden = i % Math.max(1, Math.ceil(glyphs.length / room)) !== 0; });
-  glyphs.filter((g) => !g.hidden).forEach((g) => {
-    const speed = Number(g.dataset.speed || 0);
-    gsap.to(g, { yPercent: speed * 100, ease: 'none', scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: true } });
-  });
-}
-
 /** Numbers count up when they come into view. */
 function stats() {
   document.querySelectorAll<HTMLElement>('.stat .num').forEach((el) => {
@@ -153,7 +140,7 @@ function ribbon() {
 
 /** Lists come in one row after another as they enter. */
 function lists() {
-  const targets = '.drills li, .steps li, .words li, .faq details, .keys .key';
+  const targets = '.drills li, .steps li, .words li, .qa details, .keys .key';
   gsap.set(targets, { autoAlpha: 0, y: 28 });
   ScrollTrigger.batch(targets, {
     start: 'top 92%',
@@ -180,13 +167,12 @@ function toTop() {
 
 document.addEventListener('astro:page-load', () => {
   toTop();
-  startHalftone();
-  startDragon();
+  startScenery();
   ctx?.revert();
   ScrollTrigger.getAll().forEach((t) => t.kill());
   if (reduced()) return;
   smoothScroll();
   lenis?.scrollTo(0, { immediate: true });
-  ctx = gsap.context(() => { backdrop(); headings(); heroPhones(); ribbon(); tour(); stats(); build(); lists(); stairs(); });
+  ctx = gsap.context(() => { headings(); heroPhones(); ribbon(); tour(); stats(); build(); lists(); stairs(); });
   document.fonts.ready.then(() => ScrollTrigger.refresh());
 });

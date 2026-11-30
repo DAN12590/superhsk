@@ -11,20 +11,39 @@ import '../styles/motion.css';
 import '../styles/app.css';
 import '../styles/effects.css';
 import { ClientRouter } from 'astro:transitions';
-import Backdrop from '../components/Backdrop.astro';
-import { common, footerNav, nav, routes, url, EMAIL, type Lang, type Page } from '../i18n';
+import Scenery from '../components/Scenery.astro';
+import { copy } from '../copy';
+import { EMAIL, LANGS, pageLangs, route, url, type Lang, type Page } from '../i18n';
 
 interface Props { lang: Lang; title: string; description: string; page: Page; noindex?: boolean }
 const { lang, title, description, page, noindex = false } = Astro.props;
-const c = common[lang];
-const other: Lang = lang === 'en' ? 'es' : 'en';
-const home = url(routes[lang].home);
+const f = copy[lang].footer;
+const home = url(route(lang, 'home'));
+const site = Astro.site!.origin;
+const others = pageLangs(page);
+// The site language follows the browser: the English root sends each visitor to their own
+// language the first time (not when they come from another page of the site).
+const homes = Object.fromEntries(LANGS.filter((l) => l !== 'en').map((l) => [l, url(route(l, 'home'))]));
 ---
 <!doctype html>
 <html lang={lang}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  {page === 'home' && lang === 'en' && (
+    <script is:inline define:vars={{ homes }}>
+      try {
+        const own = document.referrer && new URL(document.referrer).origin === location.origin;
+        if (!own) {
+          for (const tag of navigator.languages || [navigator.language]) {
+            const code = String(tag).toLowerCase().split('-')[0];
+            if (code === 'en') break;
+            if (homes[code]) { location.replace(homes[code]); break; }
+          }
+        }
+      } catch {}
+    </script>
+  )}
   <title>{title}</title>
   <meta name="description" content={description} />
   {noindex && <meta name="robots" content="noindex, noarchive" />}
@@ -32,34 +51,29 @@ const home = url(routes[lang].home);
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
   <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
-  <link rel="alternate" hreflang="en" href={url(routes.en[page])} />
-  <link rel="alternate" hreflang="es" href={url(routes.es[page])} />
+  {others.map((l) => <link rel="alternate" hreflang={l} href={site + url(route(l, page))} />)}
+  {page === 'home' && <link rel="alternate" hreflang="x-default" href={site + url('')} />}
+  <link rel="preload" as="image" href={url('fondo-760.webp')} media="(max-height: 820px)" />
+  <link rel="preload" as="image" href={url('fondo-1200.webp')} media="(min-height: 821px)" />
   <ClientRouter />
 </head>
 <body>
-  <canvas class="halftone" aria-hidden="true" transition:persist="halftone"></canvas>
-  {page === 'home' && <canvas class="dragon" aria-hidden="true"></canvas>}
-  <Backdrop />
+  <Scenery />
   <header class="bar">
     <a class="mark" href={home}><span class="seal" aria-hidden="true">汉</span>SuperHSK</a>
-    <nav>
-      {nav[lang].map((item) => (
-        <a href={url(routes[lang][item.page])} aria-current={item.page === page ? 'page' : undefined}>{item.label}</a>
-      ))}
-      <a class="lang" href={url(routes[other][page])} hreflang={other} lang={other} data-astro-reload>{c.other}</a>
-    </nav>
+    <a class="bar-cta" href={`${home}#download`}>{copy[lang].badge.small} <b>Google Play</b></a>
   </header>
   <div class="page" transition:animate="fade">
     <slot />
   </div>
   <footer class="foot">
     <span class="mark small"><span class="seal" aria-hidden="true">汉</span>SuperHSK</span>
-    <span>{c.contact}: <a href={`mailto:${EMAIL}`}>{EMAIL}</a></span>
-    {footerNav[lang].map((item) => (
-      <a href={url(routes[lang][item.page])} aria-current={item.page === page ? 'page' : undefined}>{item.label}</a>
-    ))}
+    <span>{f.contact}: <a href={`mailto:${EMAIL}`}>{EMAIL}</a></span>
+    <a href={url(route(lang, 'privacy'))} aria-current={page === 'privacy' ? 'page' : undefined}>{f.privacy}</a>
+    <a href={url(route(lang, 'terms'))} aria-current={page === 'terms' ? 'page' : undefined}>{f.terms}</a>
+    <a href={url(route(lang, 'legal'))} aria-current={page === 'legal' ? 'page' : undefined}>{f.legal}</a>
   </footer>
-  <button class="totop" type="button" aria-label={lang === 'es' ? 'Volver arriba' : 'Back to top'}>
+  <button class="totop" type="button" aria-label={f.top}>
     <svg viewBox="0 0 48 48" aria-hidden="true"><circle class="ring-bg" cx="24" cy="24" r="21" /><circle class="ring" cx="24" cy="24" r="21" pathLength="1" /><path class="arrow" d="M24 32V17M17 23l7-7 7 7" /></svg>
   </button>
   <script>import "../scripts/motion.ts";</script>

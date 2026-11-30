@@ -1,13 +1,13 @@
 ---
 /**
- * Where to get the app. Until the Play listing exists this is a plain "coming soon" label;
+ * Where to get the app. Until the Play listing is public this is a "coming soon" label;
  * once it is live, swap it for Google's official "Get it on Google Play" badge linking to it.
  */
+import { copy } from '../copy';
 import type { Lang } from '../i18n';
 
 interface Props { lang: Lang }
-const { lang } = Astro.props;
-const t = lang === 'es' ? { small: 'Muy pronto en', big: 'Google Play' } : { small: 'Coming soon to', big: 'Google Play' };
+const t = copy[Astro.props.lang].badge;
 ---
 <span class="playbadge" role="note">
   <span class="pb-icon" aria-hidden="true">

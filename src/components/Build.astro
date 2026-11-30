@@ -8,26 +8,15 @@
 import mu from '../data/木.json';
 import lin from '../data/林.json';
 import sen from '../data/森.json';
+import { copy } from '../copy';
 import type { Lang } from '../i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 type CharData = { strokes: string[]; medians: number[][][] };
 
-const T = {
-  en: {
-    title: 'Characters are built from pieces',
-    lead: 'Many characters reuse the same parts. Learn 木 and you are already halfway to 林 and 森. The app shows you these pieces as you go.',
-    items: [['mù', 'tree'], ['lín', 'grove'], ['sēn', 'forest']],
-    hint: 'Keep scrolling',
-  },
-  es: {
-    title: 'Los caracteres se construyen con piezas',
-    lead: 'Muchos caracteres repiten las mismas partes. Si aprendes 木, ya tienes medio camino hecho para 林 y 森. La app te enseña estas piezas sobre la marcha.',
-    items: [['mù', 'árbol'], ['lín', 'arboleda'], ['sēn', 'bosque']],
-    hint: 'Sigue bajando',
-  },
-}[lang];
+const t = copy[lang].build;
+const T = { ...t, items: [['mù', t.meanings[0]], ['lín', t.meanings[1]], ['sēn', t.meanings[2]]] };
 
 const chars = [['木', mu], ['林', lin], ['森', sen]] as [string, CharData][];
 const median = (pts: number[][]) => 'M' + pts.map(([x, y]) => `${x} ${y}`).join(' L');

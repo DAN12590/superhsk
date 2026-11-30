@@ -102,24 +102,24 @@ button { font: inherit; color: inherit; }
 @media (max-width: 520px) { .words { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* ——— faq ——— */
-.faq { margin-top: clamp(48px, 7vw, 80px); max-width: 52rem; border-top: 2px solid var(--grid); }
-.faq details { border-bottom: 2px solid var(--guide); }
-.faq summary {
+.qa { max-width: 52rem; border-top: 2px solid var(--grid); }
+.qa details { border-bottom: 2px solid var(--guide); }
+.qa summary {
   list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 24px;
   padding: 24px 0; font-size: clamp(1.15rem, 1.8vw, 1.4rem); font-weight: 600; letter-spacing: -0.01em;
 }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after {
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::after {
   content: ''; flex: none; width: 18px; height: 18px;
   background: linear-gradient(var(--jade), var(--jade)) center / 100% 2px no-repeat, linear-gradient(var(--jade), var(--jade)) center / 2px 100% no-repeat;
   transition: transform 0.3s;
 }
-.faq details[open] summary::after { transform: rotate(135deg); }
-.faq .answer { padding: 0 0 26px; max-width: 40rem; color: var(--muted); }
+.qa details[open] summary::after { transform: rotate(135deg); }
+.qa details > p { padding: 0 0 26px; max-width: 40rem; color: var(--muted); }
 @supports (interpolate-size: allow-keywords) {
   :root { interpolate-size: allow-keywords; }
-  .faq details::details-content { height: 0; overflow: clip; transition: height 0.35s ease, content-visibility 0.35s allow-discrete; }
-  .faq details[open]::details-content { height: auto; }
+  .qa details::details-content { height: 0; overflow: clip; transition: height 0.35s ease, content-visibility 0.35s allow-discrete; }
+  .qa details[open]::details-content { height: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {

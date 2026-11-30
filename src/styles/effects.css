@@ -1,26 +1,39 @@
 /* ——— page layers ——— */
 body { position: relative; overflow-x: clip; }
 body > header, body > .page, body > footer { position: relative; z-index: 1; }
-body::before, .halftone, .dragon { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
-body::before { /* faint practice paper over the whole page */
-  content: ''; opacity: 0.5;
-  background-image:
-    linear-gradient(var(--guide) 1px, transparent 1px),
-    linear-gradient(90deg, var(--guide) 1px, transparent 1px);
-  background-size: 96px 96px;
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 20%, transparent 85%);
+
+/* ——— the handscroll behind every page (Scenery.astro, scenery.ts) ——— */
+.scenery { --day: 0; --brush: #3c4a43; --brush-alpha: 0.2; position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+@media (prefers-color-scheme: dark) { .scenery { --brush: #c9dccf; --brush-alpha: 0.11; } }
+.sky {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, color-mix(in srgb, #f3d9c4 calc(var(--day) * 45%), transparent), transparent 55%);
 }
-.halftone { width: 100%; height: 100%; opacity: 0.2; }
-@media (prefers-color-scheme: dark) { .halftone { opacity: 0.26; } }
-.dragon { width: 100%; height: 100%; opacity: 0.78; }
-@media (prefers-color-scheme: dark) { .dragon { opacity: 0.82; } }
-.backdrop { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-.bg-glyph {
-  position: absolute; line-height: 1; user-select: none;
-  font-family: 'Noto Serif SC', serif; font-weight: 700;
-  color: var(--ink); opacity: 0.035; will-change: transform;
+@media (prefers-color-scheme: dark) {
+  .sky { background: linear-gradient(180deg, color-mix(in srgb, #3a2622 calc(var(--day) * 60%), transparent), transparent 55%); }
 }
-@media (prefers-color-scheme: dark) { .bg-glyph { opacity: 0.05; } }
+.scroll-painting {
+  position: absolute; left: 0; bottom: 0; height: 100%; height: 100lvh;
+  aspect-ratio: 7586 / 1200; opacity: var(--brush-alpha);
+  background: var(--brush);
+  -webkit-mask: url('/fondo-1200.webp') 0 0 / 100% 100% no-repeat;
+  mask: url('/fondo-1200.webp') 0 0 / 100% 100% no-repeat;
+  will-change: transform;
+}
+@media (max-height: 820px) {
+  .scroll-painting { -webkit-mask-image: url('/fondo-760.webp'); mask-image: url('/fondo-760.webp'); }
+}
+/* A soft band of mist that drifts on its own, low over the water. */
+.mist {
+  position: absolute; left: -50%; right: -50%; bottom: 8%; height: 38%;
+  background:
+    radial-gradient(ellipse 22% 40% at 20% 60%, var(--paper), transparent 70%),
+    radial-gradient(ellipse 28% 35% at 55% 50%, var(--paper), transparent 70%),
+    radial-gradient(ellipse 20% 45% at 85% 65%, var(--paper), transparent 70%);
+  opacity: 0.55; animation: drift 70s linear infinite alternate;
+}
+@keyframes drift { from { transform: translateX(-12%); } to { transform: translateX(12%); } }
+@media (prefers-reduced-motion: reduce) { .mist { animation: none; } }
 
 /* ——— back to top ——— */
 .totop {

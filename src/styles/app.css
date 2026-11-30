@@ -26,21 +26,25 @@
   }
 }
 
-/* ——— the phone frame ——— */
+/* ——— the phone frame ———
+   The screens are 9:16 captures. The bezel is 3.2% of the width on every side, so the frame is
+   0.936 × 16/9 + 0.064 = 1.728 widths tall; vertical insets are that 3.2% over 1.728. */
 .phone {
-  position: relative; aspect-ratio: 720 / 1600; width: 100%;
-  border-radius: 13% / 6%; padding: 3.2%;
-  background: #15110d;
-  box-shadow: 0 1px 0 1px #3a322a inset, 0 40px 80px -30px rgb(40 20 5 / 0.45), 0 18px 30px -18px rgb(40 20 5 / 0.35);
+  position: relative; aspect-ratio: 1 / 1.728; width: 100%;
+  border-radius: 11.5% / 6.65%;
+  background: linear-gradient(145deg, #2b2520, #0f0c0a 40%, #1d1814);
+  box-shadow:
+    0 0 0 1.5px #3d352d, inset 0 0 0 1px rgb(255 255 255 / 0.06),
+    0 40px 80px -30px rgb(40 20 5 / 0.5), 0 18px 30px -18px rgb(40 20 5 / 0.35);
 }
 .phone .shot {
-  position: absolute; inset: 3.2%; width: 93.6%; height: 93.6%; object-fit: cover;
-  border-radius: 10.5% / 4.8%; opacity: 0;
+  position: absolute; left: 3.2%; top: 1.852%; width: 93.6%; height: 96.296%;
+  object-fit: cover; border-radius: 8.6% / 4.85%; opacity: 0; background: #f4ede0;
 }
 .phone .shot.on { opacity: 1; }
-.phone::after { /* camera */
-  content: ''; position: absolute; top: 4.6%; left: 50%; width: 3.2%; aspect-ratio: 1; translate: -50% 0;
-  border-radius: 50%; background: #0a0806; box-shadow: 0 0 0 2px #2a231d;
+.phone::after { /* the front camera, inside the status bar */
+  content: ''; position: absolute; z-index: 3; top: 2.55%; left: 50%; width: 3%; aspect-ratio: 1; translate: -50% 0;
+  border-radius: 50%; background: #0a0806; box-shadow: 0 0 0 1.5px #2a231d;
 }
 
 /* ——— play badge ——— */
@@ -58,7 +62,12 @@
   display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 80px); align-items: center;
   padding-bottom: clamp(40px, 6vw, 80px);
 }
-.hero .status { margin-top: 16px; font-weight: 500; color: var(--muted); }
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 0; padding: 0; }
+.chips li {
+  padding: 7px 14px; border-radius: 999px; font-size: 0.95rem; font-weight: 600;
+  background: color-mix(in srgb, var(--sage) 75%, transparent); color: var(--jade);
+  backdrop-filter: blur(6px);
+}
 .hero-phone { position: relative; width: min(100%, 360px); justify-self: center; padding: 0 0 0 18%; }
 .hero-phone .phone { z-index: 1; }
 .hero-phone .phone.back {
@@ -83,6 +92,14 @@
 .tour-dots span { width: 28px; height: 4px; border-radius: 2px; background: var(--guide); transition: background 0.3s, width 0.3s; }
 .tour-dots span.on { background: var(--seal); width: 44px; }
 .tour-phone { width: min(100%, 340px); justify-self: center; }
+
+/* ——— free: the promise and the numbers ——— */
+.free { align-items: center; }
+.free .head h2 { font-size: clamp(2.4rem, 5vw, 4.2rem); max-width: 12ch; }
+.free .head p { font-size: 1.15rem; max-width: 34rem; }
+.free .stats { margin: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.free .stat:nth-child(3) { border-left: 0; }
+.free .stat:nth-child(n+3) { border-top: 1px solid var(--guide); }
 
 /* ——— try it ——— */
 .try .sheet { margin: 0; padding: 0; }
