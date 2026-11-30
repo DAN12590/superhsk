@@ -55,5 +55,6 @@ export default {
     ],
   },
   final: { title: 'Bắt đầu với 你好.', lead: 'Từ từ đầu tiên đến HSK 6, vài phút mỗi ngày. Sắp có trên Google Play.' },
+  nav: { home: 'Trang chủ', method: 'Phương pháp', levels: 'Cấp độ', faq: 'Câu hỏi' },
   footer: { privacy: 'Quyền riêng tư', terms: 'Điều khoản', legal: 'Thông tin pháp lý', contact: 'Liên hệ', top: 'Lên đầu trang' },
 } satisfies Copy;

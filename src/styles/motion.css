@@ -42,3 +42,11 @@ html.lenis, html.lenis body { height: auto; }
   .bar nav { width: 100%; margin-left: 0; white-space: nowrap; }
   .bar nav .lang { margin-left: auto; }
 }
+@media (max-width: 900px) {
+  .bar { row-gap: 14px; }
+  .bar nav { width: 100%; margin-left: 0; white-space: nowrap; order: 3; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 20px; font-size: 0.95rem; }
+  .bar-cta { margin-left: auto; }
+}
+@media (max-width: 1180px) and (min-width: 901px) { .bar nav { gap: 20px; font-size: 0.95rem; } .cta-small { display: none; } }
+@media (max-width: 420px) { .cta-small { display: none; } }
+.stair:nth-child(6) { background: color-mix(in srgb, var(--jade) 70%, var(--ink)); }

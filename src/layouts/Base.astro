@@ -13,11 +13,12 @@ import '../styles/effects.css';
 import { ClientRouter } from 'astro:transitions';
 import Scenery from '../components/Scenery.astro';
 import { copy } from '../copy';
-import { EMAIL, LANGS, pageLangs, route, url, type Lang, type Page } from '../i18n';
+import { EMAIL, LANGS, NAV, pageLangs, route, url, type Lang, type Page } from '../i18n';
 
 interface Props { lang: Lang; title: string; description: string; page: Page; noindex?: boolean }
 const { lang, title, description, page, noindex = false } = Astro.props;
 const f = copy[lang].footer;
+const labels = { ...copy[lang].nav, privacy: f.privacy };
 const home = url(route(lang, 'home'));
 const site = Astro.site!.origin;
 const others = pageLangs(page);
@@ -61,7 +62,10 @@ const homes = Object.fromEntries(LANGS.filter((l) => l !== 'en').map((l) => [l, 
   <Scenery />
   <header class="bar">
     <a class="mark" href={home}><span class="seal" aria-hidden="true">汉</span>SuperHSK</a>
-    <a class="bar-cta" href={`${home}#download`}>{copy[lang].badge.small} <b>Google Play</b></a>
+    <nav>
+      {NAV.map((p) => <a href={url(route(lang, p))} aria-current={p === page ? 'page' : undefined}>{labels[p]}</a>)}
+    </nav>
+    <a class="bar-cta" href={`${home}#download`}><span class="cta-small">{copy[lang].badge.small}</span> <b>Google Play</b></a>
   </header>
   <div class="page" transition:animate="fade">
     <slot />

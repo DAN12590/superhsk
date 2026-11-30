@@ -55,5 +55,6 @@ export default {
     ],
   },
   final: { title: 'Empieza por 你好.', lead: 'De tu primera palabra al HSK 6, unos minutos al día. Muy pronto en Google Play.' },
+  nav: { home: 'Inicio', method: 'Método', levels: 'Niveles', faq: 'Preguntas' },
   footer: { privacy: 'Privacidad', terms: 'Términos', legal: 'Aviso legal', contact: 'Contacto', top: 'Volver arriba' },
 } satisfies Copy;

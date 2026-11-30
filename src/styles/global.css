@@ -52,8 +52,10 @@ p { margin: 0; }
   background: var(--seal); color: var(--on-seal); border-radius: 4px;
   font: 700 21px/1 'Noto Serif SC', serif;
 }
-.bar-cta {
-  margin-left: auto; padding: 9px 18px; border-radius: 999px; text-decoration: none; font-size: 0.95rem;
+.bar nav { margin-left: auto; display: flex; gap: 28px; flex-wrap: wrap; font-weight: 500; font-size: 1rem; }
+.bar nav a { text-decoration: none; color: var(--muted); }
+.bar nav a:hover { color: var(--ink); }
+.bar-cta { padding: 9px 18px; border-radius: 999px; text-decoration: none; font-size: 0.95rem;
   background: var(--ink); color: var(--paper); transition: transform 0.2s;
 }
 .bar-cta:hover { transform: translateY(-1px); }
