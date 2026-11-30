@@ -218,7 +218,7 @@ const contours = ['M10 10 L190 10', 'M10 50 L190 10', 'M10 70 C50 98 95 98 190 3
         demo = gsap.timeline({ delay: 0.3 });
         chart.querySelectorAll<SVGPathElement>('.c').forEach((p, i) => {
           const len = p.getTotalLength();
-          demo!.fromTo(p, { autoAlpha: 1, strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.6, ease: 'power1.inOut' }, i * 0.9)
+          demo!.fromTo(p, { autoAlpha: 1, strokeDasharray: `${len} ${len + 10}`, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.6, ease: 'power1.inOut' }, i * 0.9)
             .to(p, { autoAlpha: 0, duration: 0.4 }, i * 0.9 + 0.85);
         });
       }, { threshold: 0.6 });
@@ -232,12 +232,14 @@ const contours = ['M10 10 L190 10', 'M10 50 L190 10', 'M10 70 C50 98 95 98 190 3
         audio?.pause();
         audio = new Audio(key.dataset.audio);
         audio.play().catch(() => {});
-        // The curve is drawn while the syllable sounds; the dot rides along it.
+        // The curve is drawn while the syllable sounds; the dot rides along it. The gap is longer
+        // than the curve: with a gap of the same length, the round cap of the empty dash at the
+        // curve's end showed as a dot there before the drawing started.
         const len = path.getTotalLength();
         chart.querySelectorAll<SVGPathElement>('.c').forEach((p) => { gsap.killTweensOf(p); gsap.set(p, { autoAlpha: p === path ? 1 : 0 }); });
         gsap.killTweensOf(dot);
         const state = { t: 0 };
-        gsap.fromTo(path, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.75, ease: 'power1.inOut' });
+        gsap.fromTo(path, { strokeDasharray: `${len} ${len + 10}`, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.75, ease: 'power1.inOut' });
         gsap.fromTo(dot, { autoAlpha: 1 }, { autoAlpha: 1, duration: 0.01 });
         gsap.to(state, {
           t: 1, duration: 0.75, ease: 'power1.inOut',
