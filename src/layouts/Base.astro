@@ -29,6 +29,10 @@ const others = pageLangs(page);
 // usually the system's). Pages that only exist in English and Spanish keep English for the rest.
 const here = Object.fromEntries(LANGS.map((l) => [l, url(route(l, page))]));
 const NAMES: Record<Lang, string> = { en: 'English', es: 'Español', pt: 'Português', fr: 'Français', de: 'Deutsch', it: 'Italiano', pl: 'Polski', vi: 'Tiếng Việt', th: 'ไทย', id: 'Bahasa Indonesia' };
+const navLinks = NAV.map((p) => ({ href: url(route(lang, p)), label: labels[p], current: p === page ? 'page' as const : undefined }));
+const languageLinks = others.map((l) => ({ href: url(route(l, page)), hreflang: l, lang: l, 'data-lang': l, 'aria-current': l === lang ? 'true' as const : undefined }));
+const download = `${home}#download`;
+const badge = copy[lang].badge;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -97,22 +101,43 @@ const NAMES: Record<Lang, string> = { en: 'English', es: 'Español', pt: 'Portug
   <Scenery />
   <header class="bar">
     <a class="mark" href={home}><span class="seal" aria-hidden="true">汉</span>SuperHSK</a>
-    <nav>
-      {NAV.map((p) => <a href={url(route(lang, p))} aria-current={p === page ? 'page' : undefined}>{labels[p]}</a>)}
+    <nav class="bar-nav" aria-label={f.menu}>
+      {navLinks.map(({ href, label, current }) => <a href={href} aria-current={current}>{label}</a>)}
     </nav>
-    <a class="bar-cta" href={`${home}#download`}><span class="cta-small">{copy[lang].badge.small}</span> <b>Google Play</b></a>
+    {languageLinks.length > 1 && (
+      <div class="bar-language">
+        <button class="bar-toggle" type="button" aria-label={`${f.language}: ${NAMES[lang]}`} aria-expanded="false" aria-controls="bar-languages">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><ellipse cx="12" cy="12" rx="4" ry="9" /><path d="M3 12h18" /></svg>
+          <span>{NAMES[lang]}</span>
+        </button>
+        <nav class="bar-panel langs" id="bar-languages" aria-label={f.language} hidden data-lenis-prevent>
+          {languageLinks.map((link) => <a {...link}>{NAMES[link.lang]}</a>)}
+        </nav>
+      </div>
+    )}
+    <button class="bar-toggle bar-menu-toggle" type="button" aria-label={f.menu} aria-expanded="false" aria-controls="bar-menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+    </button>
+    <nav class="bar-panel" id="bar-menu" aria-label={f.menu} hidden data-lenis-prevent>
+      {navLinks.map(({ href, label, current }) => <a href={href} aria-current={current}>{label}</a>)}
+    </nav>
+    <a class="bar-cta" href={download}><span class="cta-small">{badge.small}</span> <b>{badge.big}</b></a>
   </header>
   <div class="page" transition:animate="fade">
     <slot />
   </div>
   <footer class="foot">
+    <nav class="foot-nav" aria-label={f.menu}>
+      {navLinks.map(({ href, label, current }) => <a href={href} aria-current={current}>{label}</a>)}
+      <a class="bar-cta" href={download}><span class="cta-small">{badge.small}</span> <b>{badge.big}</b></a>
+    </nav>
     <span class="mark small"><span class="seal" aria-hidden="true">汉</span>SuperHSK</span>
     <span>{f.contact}: <a href={`mailto:${EMAIL}`}>{EMAIL}</a></span>
     <a href={url(route(lang, 'privacy'))} aria-current={page === 'privacy' ? 'page' : undefined}>{f.privacy}</a>
     <a href={url(route(lang, 'terms'))} aria-current={page === 'terms' ? 'page' : undefined}>{f.terms}</a>
     <a href={url(route(lang, 'legal'))} aria-current={page === 'legal' ? 'page' : undefined}>{f.legal}</a>
-    <nav class="langs" aria-label="Language">
-      {others.map((l) => <a href={url(route(l, page))} hreflang={l} lang={l} data-lang={l} aria-current={l === lang ? 'true' : undefined}>{NAMES[l]}</a>)}
+    <nav class="langs" aria-label={f.language}>
+      {languageLinks.map((link) => <a {...link}>{NAMES[link.lang]}</a>)}
     </nav>
   </footer>
   <button class="totop" type="button" aria-label={f.top}>
@@ -131,10 +156,101 @@ const NAMES: Record<Lang, string> = { en: 'English', es: 'Español', pt: 'Portug
         await load();
       };
     });
-    // A language picked in the footer wins over the browser's the next time.
+    let bar: HTMLElement | null = null;
+    let lastY = 0;
+    let peakY = 0;
+    let frame = 0;
+    let open: { button: HTMLButtonElement; panel: HTMLElement } | undefined;
+    let anchorObserver: MutationObserver | undefined;
+
+    function closePanel() {
+      if (!open) return;
+      open.button.setAttribute('aria-expanded', 'false');
+      open.panel.hidden = true;
+      open = undefined;
+    }
+
     document.addEventListener('click', (e) => {
-      const l = (e.target as HTMLElement).closest<HTMLElement>('.langs a')?.dataset.lang;
-      if (l) try { localStorage.setItem('superhsk-lang', l); } catch { /* private mode */ }
+      if (!(e.target instanceof Element)) return;
+      // An explicit language choice wins over the browser's the next time.
+      const language = e.target.closest<HTMLAnchorElement>('.langs a')?.dataset.lang;
+      if (language) try { localStorage.setItem('superhsk-lang', language); } catch { /* private mode */ }
+
+      const button = e.target.closest<HTMLButtonElement>('.bar-toggle');
+      if (button) {
+        const wasOpen = open?.button === button;
+        closePanel();
+        if (wasOpen) return;
+        const panel = document.getElementById(button.getAttribute('aria-controls')!);
+        if (!panel) return;
+        button.setAttribute('aria-expanded', 'true');
+        panel.hidden = false;
+        open = { button, panel };
+      } else if (open && (!open.panel.contains(e.target) || e.target.closest('a'))) {
+        closePanel();
+      }
+    });
+
+    document.addEventListener('focusin', (e) => {
+      if (open && e.target instanceof Node && !open.button.contains(e.target) && !open.panel.contains(e.target)) closePanel();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !open) return;
+      e.preventDefault();
+      open.button.focus();
+      closePanel();
+    });
+
+    matchMedia('(max-width: 900px)').addEventListener('change', closePanel);
+
+    function updateBar() {
+      frame = 0;
+      if (!bar) return;
+      const y = Math.max(0, window.scrollY);
+      bar.classList.toggle('stuck', y > 0);
+      if (y === 0 || peakY - y > 8) {
+        bar.classList.remove('bar-hidden');
+        peakY = y;
+      } else if (y > lastY) {
+        bar.classList.add('bar-hidden');
+        peakY = y;
+        if (!bar.querySelector(':focus-visible')) closePanel();
+      }
+      lastY = y;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!frame) frame = requestAnimationFrame(updateBar);
+    }, { passive: true });
+
+    function followHomeAnchor() {
+      anchorObserver?.disconnect();
+      const page = document.querySelector('.home .page');
+      const cinema = page?.querySelector('.cinema');
+      const hash = location.hash;
+      const target = document.getElementById(hash.slice(1));
+      if (!page || !cinema || cinema.classList.contains('ready') || !target) return;
+
+      // Astro can reach the anchor before the home animations add their pinned scroll space.
+      const observer = new MutationObserver(() => {
+        if (!cinema.classList.contains('ready')) return;
+        observer.disconnect();
+        requestAnimationFrame(() => {
+          if (target.isConnected && location.hash === hash) target.scrollIntoView();
+        });
+      });
+      anchorObserver = observer;
+      observer.observe(cinema, { attributes: true, attributeFilter: ['class'] });
+    }
+
+    document.addEventListener('astro:page-load', () => {
+      closePanel();
+      cancelAnimationFrame(frame);
+      bar = document.querySelector('.bar');
+      lastY = peakY = Math.max(0, window.scrollY);
+      updateBar();
+      followHomeAnchor();
     });
   </script>
 </body>

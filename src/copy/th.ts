@@ -57,5 +57,5 @@ export default {
   final: { title: 'เริ่มจาก 你好', lead: 'ตั้งแต่คำแรกจนถึง HSK 6 วันละไม่กี่นาที เร็ว ๆ นี้บน Google Play' },
   intro: { skip: 'ข้ามบทนำ' },
   nav: { home: 'หน้าแรก', method: 'วิธีเรียน', levels: 'ระดับ', faq: 'คำถาม' },
-  footer: { privacy: 'ความเป็นส่วนตัว', terms: 'ข้อกำหนด', legal: 'ประกาศทางกฎหมาย', contact: 'ติดต่อ', top: 'กลับขึ้นด้านบน' },
+  footer: { privacy: 'ความเป็นส่วนตัว', terms: 'ข้อกำหนด', legal: 'ประกาศทางกฎหมาย', contact: 'ติดต่อ', top: 'กลับขึ้นด้านบน', language: 'ภาษา', menu: 'เมนู' },
 } satisfies Copy;

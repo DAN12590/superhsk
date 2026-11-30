@@ -1,5 +1,7 @@
 /* ——— the home page opening (Cinema.astro, scripts/cinema) ——— */
-body.home > header.bar { position: absolute; inset: 0 0 auto; z-index: 6; }
+body.home > header.bar { position: fixed; inset: 0 0 auto; }
+/* Keep animated content from widening the mobile viewport during page changes. */
+@media (max-width: 900px) { body.home > .page { overflow-x: clip; } }
 .cinema {
   position: relative; z-index: 1; height: calc(100vh + 90vh); height: calc(100svh + 90vh);
   /* The next sections rise over the last of the mist instead of waiting for it to scroll away. */
@@ -70,6 +72,8 @@ html.cine-playing .totop { visibility: hidden; }
 }
 
 /* ——— the rest of the home page ——— */
+/* The download panel moves up as it scales into place. Leave room for that motion. */
+.home .page #download { scroll-margin-top: 180px; }
 .free + .ribbon { margin-top: clamp(80px, 10vw, 140px); }
 .tour-pin { position: relative; }
 .tour-text, .tour-phone { position: relative; z-index: 1; }

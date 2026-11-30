@@ -57,5 +57,5 @@ export default {
   final: { title: 'Mulai dengan 你好.', lead: 'Dari kata pertama sampai HSK 6, beberapa menit sehari. Segera hadir di Google Play.' },
   intro: { skip: 'Lewati intro' },
   nav: { home: 'Beranda', method: 'Metode', levels: 'Level', faq: 'Pertanyaan' },
-  footer: { privacy: 'Privasi', terms: 'Ketentuan', legal: 'Pemberitahuan hukum', contact: 'Kontak', top: 'Kembali ke atas' },
+  footer: { privacy: 'Privasi', terms: 'Ketentuan', legal: 'Pemberitahuan hukum', contact: 'Kontak', top: 'Kembali ke atas', language: 'Bahasa', menu: 'Menu' },
 } satisfies Copy;

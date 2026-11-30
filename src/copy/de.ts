@@ -57,5 +57,5 @@ export default {
   final: { title: 'Fang mit 你好 an.', lead: 'Vom ersten Wort bis HSK 6, ein paar Minuten am Tag. Bald bei Google Play.' },
   intro: { skip: 'Intro überspringen' },
   nav: { home: 'Start', method: 'Methode', levels: 'Stufen', faq: 'Fragen' },
-  footer: { privacy: 'Datenschutz', terms: 'Nutzungsbedingungen', legal: 'Impressum', contact: 'Kontakt', top: 'Nach oben' },
+  footer: { privacy: 'Datenschutz', terms: 'Nutzungsbedingungen', legal: 'Impressum', contact: 'Kontakt', top: 'Nach oben', language: 'Sprache', menu: 'Menü' },
 } satisfies Copy;
