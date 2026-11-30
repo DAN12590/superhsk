@@ -69,6 +69,8 @@ function tour() {
   const steps = [...section.querySelectorAll<HTMLElement>('.tour-steps li')];
   const shots = [...section.querySelectorAll<HTMLElement>('.tour-phone .shot')];
   const dots = [...section.querySelectorAll<HTMLElement>('.tour-dots span')];
+  const glyphs = [...section.querySelectorAll<HTMLElement>('.tour-glyphs span')];
+  const phone = section.querySelector<HTMLElement>('.tour-phone')!;
   let current = 0;
   const show = (i: number) => {
     if (i === current) return;
@@ -84,6 +86,11 @@ function tour() {
     gsap.set(shots[current], { zIndex: 1 });
     gsap.fromTo(shots[i], { opacity: 1, zIndex: 2, clipPath: down ? 'inset(100% 0% 0% 0% round 0)' : 'inset(0% 0% 100% 0% round 0)' },
       { clipPath: 'inset(0% 0% 0% 0% round 0)', duration: 0.7, ease: 'expo.out', overwrite: true });
+    // The phone turns a little toward the new screen and the brush character behind it changes.
+    gsap.fromTo(phone, { rotateY: down ? -10 : 10, rotateZ: down ? 1.5 : -1.5 }, { rotateY: 0, rotateZ: 0, transformPerspective: 1000, duration: 0.9, ease: 'back.out(2)', overwrite: 'auto' });
+    gsap.killTweensOf(glyphs);
+    glyphs.forEach((g, k) => { if (k !== i) gsap.to(g, { autoAlpha: 0, scale: 1.08, duration: 0.4 }); });
+    gsap.fromTo(glyphs[i], { autoAlpha: 0, scale: 0.9 }, { autoAlpha: 1, scale: 1, duration: 0.9, ease: 'power3.out' });
     current = i;
   };
   ScrollTrigger.create({
@@ -94,22 +101,30 @@ function tour() {
 }
 
 /**
- * Each section arrives like a slide: it comes up out of the depth (smaller and fainter) and
- * settles as it reaches the middle of the screen, then sinks back a little as it leaves.
- * Pinned sections move their inner parts, since a transformed parent would break the pin.
+ * Each section arrives like a slide: it comes up out of the depth, a little smaller, and is
+ * fully solid by the time it reaches the lower part of the screen. Pinned sections move their
+ * inner parts, since a transformed parent would break the pin.
  */
 function slides() {
   if (!document.querySelector('.cinema')) return; // only the home page; the other pages stay as they were
-  const parts = gsap.utils.toArray<HTMLElement>('.block > *, .ribbon, .tour-text, .tour-phone, .build-copy, .build-row, .final');
-  parts.forEach((el) => {
-    const phone = el.matches('.tour-phone, .final');
+  gsap.utils.toArray<HTMLElement>('.block > *, .tour-text, .tour-phone, .build-copy, .build-row').forEach((el) => {
+    const phone = el.matches('.tour-phone');
     gsap.fromTo(el,
-      { autoAlpha: 0, y: phone ? 120 : 80, scale: phone ? 0.82 : 0.92, rotateX: phone ? 12 : 6, transformPerspective: 1200, transformOrigin: '50% 100%' },
+      { autoAlpha: 0, y: phone ? 110 : 70, scale: phone ? 0.9 : 0.95, rotateX: 4, transformPerspective: 1200, transformOrigin: '50% 100%' },
       { autoAlpha: 1, y: 0, scale: 1, rotateX: 0, ease: 'power2.out',
-        scrollTrigger: { trigger: el, start: 'top 98%', end: `top ${phone ? 50 : 60}%`, scrub: 0.6 } });
-    if (el.closest('.tour, .build')) return;
-    gsap.to(el, { scale: 0.96, autoAlpha: 0.25, ease: 'none', scrollTrigger: { trigger: el, start: 'bottom 30%', end: 'bottom -5%', scrub: 0.6 } });
+        scrollTrigger: { trigger: el, start: 'top 100%', end: 'top 78%', scrub: 0.5 } });
   });
+  // The ribbon of words opens from the middle, like a scroll being unrolled.
+  const ribbon = document.querySelector('.ribbon');
+  if (ribbon) {
+    gsap.fromTo(ribbon, { clipPath: 'inset(0% 50% 0% 50%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.out', scrollTrigger: { trigger: ribbon, start: 'top 95%', end: 'top 65%', scrub: 0.5 } });
+  }
+  // The last call grows into place and its phone rises out of it.
+  const final = document.querySelector('.final');
+  if (final) {
+    gsap.fromTo(final, { scale: 0.9, y: 60, borderRadius: 80 }, { scale: 1, y: 0, borderRadius: 28, ease: 'power2.out', scrollTrigger: { trigger: final, start: 'top 100%', end: 'top 55%', scrub: 0.6 } });
+    gsap.fromTo('.final-phone', { y: 180, rotate: 8 }, { y: 0, rotate: -3, ease: 'none', scrollTrigger: { trigger: final, start: 'top 90%', end: 'bottom 60%', scrub: 0.8 } });
+  }
 }
 
 /** Numbers count up when they come into view. */
@@ -150,7 +165,7 @@ function ribbon() {
 
 /** Lists come in one row after another as they enter. */
 function lists() {
-  const targets = '.drills li, .steps li, .words li, .qa details, .keys .key';
+  const targets = '.drills li, .steps li, .words li, .qa details, .keys .key, .free .stat, .try .row .cell';
   gsap.set(targets, { autoAlpha: 0, y: 28 });
   ScrollTrigger.batch(targets, {
     start: 'top 92%',

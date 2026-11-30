@@ -11,9 +11,12 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const T = copy[lang].tour;
 const shots = ['l2', 'tone', 'writing', 'roleplay', 'laoshi', 'practice'];
+// A big brush character behind the phone for each step: learn, listen, write, speak, ask, practise.
+const glyphs = ['学', '听', '写', '说', '问', '练'];
 ---
 <section class="tour" aria-labelledby="tour-title">
   <div class="tour-pin">
+    <div class="tour-glyphs" aria-hidden="true">{glyphs.map((g, i) => <span class={i === 0 ? 'on' : ''} lang="zh-CN">{g}</span>)}</div>
     <div class="tour-text">
       <h2 id="tour-title">{T.title}</h2>
       <ol class="tour-steps">
@@ -28,7 +31,7 @@ const shots = ['l2', 'tone', 'writing', 'roleplay', 'laoshi', 'practice'];
     </div>
     <div class="phone tour-phone">
       {T.steps.map(([title], i) => (
-        <img class={`shot ${i === 0 ? 'on' : ''}`} src={url(`shots/${lang}/${shots[i]}.webp`)} alt={title} width="720" height="1280" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+        <img class={`shot ${i === 0 ? 'on' : ''}`} src={url(`shots/${lang}/${shots[i]}.webp`)} alt={title} width="720" height="1560" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
       ))}
     </div>
   </div>

@@ -63,17 +63,20 @@ function start() {
       const box = root.getBoundingClientRect();
       const d = Math.min(1, Math.max(0, -box.top / Math.max(1, box.height - innerHeight)));
       shot.dive = d;
+      // Flying in: the hero parts like a curtain, text out to the top left and the phones out to
+      // the right, growing as they pass the camera. They stay solid until they are nearly gone.
+      const fade = (from: number) => String(Math.max(0, 1 - Math.max(0, d - from) / 0.18));
       if (text) {
-        text.style.transform = d ? `translate3d(0, ${(-d * 32).toFixed(2)}vh, 0) scale(${(1 + d * 0.3).toFixed(4)})` : '';
-        text.style.opacity = String(Math.max(0, 1 - d * 2.6));
+        text.style.transform = d ? `translate3d(${(-d * 60).toFixed(2)}vw, ${(-d * 90).toFixed(2)}vh, 0) scale(${(1 + d * 1.4).toFixed(4)})` : '';
+        text.style.opacity = fade(0.3);
       }
       if (phones) {
-        phones.style.transform = d ? `translate3d(0, ${(-d * 14).toFixed(2)}vh, 0) scale(${(1 + d * 1.1).toFixed(4)})` : '';
-        phones.style.opacity = String(Math.max(0, 1 - Math.max(0, d - 0.12) * 2.8));
+        phones.style.transform = d ? `translate3d(${(d * 70).toFixed(2)}vw, ${(-d * 30).toFixed(2)}vh, 0) scale(${(1 + d * 1.5).toFixed(4)}) rotate(${(d * 8).toFixed(2)}deg)` : '';
+        phones.style.opacity = fade(0.34);
       }
       if (hint) hint.style.opacity = String(Math.max(0, 1 - d * 10));
       // At the end of the dive the landscape melts into the page's own background.
-      canvas.style.opacity = String(1 - Math.min(1, Math.pow(Math.max(0, (d - 0.42) / 0.4), 1.3)));
+      canvas.style.opacity = String(1 - Math.min(1, Math.pow(Math.max(0, (d - 0.5) / 0.42), 1.3)));
     }
     scene.draw(shot, (now - t0) / 1000);
     if (visible && !still) raf = requestAnimationFrame(frame);

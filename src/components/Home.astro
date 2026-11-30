@@ -32,20 +32,14 @@ const contours = ['M10 10 L190 10', 'M10 50 L190 10', 'M10 70 C50 98 95 98 190 3
       </div>
       <div class="hero-phone">
         <div class="phone">
-          <img class="shot on" src={shot('wordcard')} alt="" width="720" height="1280" fetchpriority="high" />
+          <img class="shot on" src={shot('wordcard')} alt="" width="720" height="1560" fetchpriority="high" />
         </div>
         <div class="phone back" aria-hidden="true">
-          <img class="shot on" src={shot('writing')} alt="" width="720" height="1280" />
+          <img class="shot on" src={shot('writing')} alt="" width="720" height="1560" />
         </div>
       </div>
     </section>
     </Cinema>
-
-    <div class="ribbon" aria-hidden="true">
-      <div class="ribbon-track">
-        {[0, 1].map(() => words.map(([hz, py], i) => <span class="rw"><b lang="zh-CN">{hz}</b><i>{py}</i><em>{t.ribbon[i]}</em></span>))}
-      </div>
-    </div>
 
     <Tour lang={lang} />
 
@@ -60,6 +54,12 @@ const contours = ['M10 10 L190 10', 'M10 50 L190 10', 'M10 70 C50 98 95 98 190 3
         ))}
       </div>
     </section>
+
+    <div class="ribbon" aria-hidden="true">
+      <div class="ribbon-track">
+        {[0, 1].map(() => words.map(([hz, py], i) => <span class="rw"><b lang="zh-CN">{hz}</b><i>{py}</i><em>{t.ribbon[i]}</em></span>))}
+      </div>
+    </div>
 
     <section class="block try">
       <div class="head">
@@ -129,7 +129,7 @@ const contours = ['M10 10 L190 10', 'M10 50 L190 10', 'M10 70 C50 98 95 98 190 3
         <PlayBadge lang={lang} />
       </div>
       <div class="phone final-phone">
-        <img class="shot on" src={shot('roleplay')} alt="" width="720" height="1280" loading="lazy" />
+        <img class="shot on" src={shot('roleplay')} alt="" width="720" height="1560" loading="lazy" />
       </div>
     </section>
   </main>
@@ -190,10 +190,16 @@ const contours = ['M10 10 L190 10', 'M10 50 L190 10', 'M10 70 C50 98 95 98 190 3
     again.onclick = () => { quiz.hideCharacter(); startQuiz(); };
 
     if (reduced) { startQuiz(); return; }
-    setTimeout(async () => {
-      for (const w of writers) await w.animateCharacter();
-      startQuiz();
-    }, 900);
+    // The brush starts writing when the sheet comes into view, not while the reader is still above it.
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      setTimeout(async () => {
+        for (const w of writers) await w.animateCharacter();
+        startQuiz();
+      }, 500);
+    }, { threshold: 0.5 });
+    io.observe(sheet);
   }
 
   function tones() {
@@ -202,8 +208,25 @@ const contours = ['M10 10 L190 10', 'M10 50 L190 10', 'M10 70 C50 98 95 98 190 3
     const chart = pad.querySelector<SVGSVGElement>('.chart')!;
     const dot = chart.querySelector<SVGCircleElement>('.dot')!;
     let audio: HTMLAudioElement | null = null;
+    // When the chart comes into view the four tone shapes are drawn once, one after another, each
+    // fading as the next one starts.
+    let demo: gsap.core.Timeline | null = null;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const io = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        demo = gsap.timeline({ delay: 0.3 });
+        chart.querySelectorAll<SVGPathElement>('.c').forEach((p, i) => {
+          const len = p.getTotalLength();
+          demo!.fromTo(p, { autoAlpha: 1, strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.6, ease: 'power1.inOut' }, i * 0.9)
+            .to(p, { autoAlpha: 0, duration: 0.4 }, i * 0.9 + 0.85);
+        });
+      }, { threshold: 0.6 });
+      io.observe(chart);
+    }
     pad.querySelectorAll<HTMLButtonElement>('.key').forEach((key) => {
       key.onclick = () => {
+        demo?.kill();
         pad.querySelectorAll('.key').forEach((k) => k.classList.toggle('on', k === key));
         const path = chart.querySelector<SVGPathElement>(`.c${key.dataset.tone}`)!;
         audio?.pause();
