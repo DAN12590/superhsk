@@ -24,7 +24,7 @@ const home = url(route(lang, 'home'));
 const site = Astro.site!.origin;
 const others = pageLangs(page);
 // The site language follows the visitor. Arriving from outside on an English page (the one search
-// engines and shared links give by default), they go to the language they picked in the footer
+// engines and shared links give by default), they go to the language they picked in the header
 // before or else to the first language of their browser the site has (the browser's language is
 // usually the system's). Pages that only exist in English and Spanish keep English for the rest.
 const here = Object.fromEntries(LANGS.map((l) => [l, url(route(l, page))]));
@@ -136,9 +136,6 @@ const badge = copy[lang].badge;
     <a href={url(route(lang, 'privacy'))} aria-current={page === 'privacy' ? 'page' : undefined}>{f.privacy}</a>
     <a href={url(route(lang, 'terms'))} aria-current={page === 'terms' ? 'page' : undefined}>{f.terms}</a>
     <a href={url(route(lang, 'legal'))} aria-current={page === 'legal' ? 'page' : undefined}>{f.legal}</a>
-    <nav class="langs" aria-label={f.language}>
-      {languageLinks.map((link) => <a {...link}>{NAMES[link.lang]}</a>)}
-    </nav>
   </footer>
   <button class="totop" type="button" aria-label={f.top}>
     <svg viewBox="0 0 48 48" aria-hidden="true"><circle class="ring-bg" cx="24" cy="24" r="21" /><circle class="ring" cx="24" cy="24" r="21" pathLength="1" /><path class="arrow" d="M24 32V17M17 23l7-7 7 7" /></svg>

@@ -207,7 +207,6 @@ body:not(.home) > .bar.stuck { margin-bottom: calc(2 * (var(--bar-padding) - 10p
 .foot .mark { color: var(--ink); font-size: 1rem; margin-right: auto; }
 .foot .seal { width: 26px; height: 26px; font-size: 16px; }
 .foot-nav { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-bottom: 10px; }
-.foot > .langs { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.9rem; }
 .langs a { text-decoration: none; }
 .langs a:hover { color: var(--ink); }
 .langs a[aria-current] { color: var(--ink); font-weight: 600; }
