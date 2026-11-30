@@ -55,6 +55,8 @@ p { margin: 0; }
   transition: transform 0.25s ease;
 }
 .bar.stuck { --bar-current-padding: 10px; }
+/* At the very top the bar sits on the page (on the home page, on the opening scene) with no band. */
+.bar:not(.stuck) { background: transparent; backdrop-filter: none; }
 /* Keep the content in place when the sticky header shrinks. */
 body:not(.home) > .bar.stuck { margin-bottom: calc(2 * (var(--bar-padding) - 10px)); }
 .bar.bar-hidden:not(:has(:focus-visible)) { --bar-offset: -100%; }
@@ -198,7 +200,8 @@ body:not(.home) > .bar.stuck { margin-bottom: calc(2 * (var(--bar-padding) - 10p
 /* ——— footer ——— */
 .foot {
   display: flex; flex-wrap: wrap; gap: 14px 32px; align-items: center;
-  margin-top: clamp(96px, 12vw, 160px); padding: 28px var(--gutter) 40px;
+  /* The bottom padding keeps the last links clear of the back-to-top button. */
+  margin-top: clamp(96px, 12vw, 160px); padding: 28px var(--gutter) 112px;
   border-top: 2px solid var(--grid); color: var(--muted); font-size: 1rem;
 }
 .foot .mark { color: var(--ink); font-size: 1rem; margin-right: auto; }
