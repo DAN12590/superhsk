@@ -41,7 +41,7 @@ const word = ([c, w]: string[]) => w.replace(c, `<em>${c}</em>`);
       {items.map(({ question, answer, word: k }) => (
         <details name="faq" data-k={k.join('|')}>
           <summary>{question}</summary>
-          <span class="qa-word"><b lang="zh-CN" set:html={word(k)} /> {k[2]} · {k[3]}</span>
+          <span class="qa-word"><b lang="zh-CN" set:html={word(k)} /> <span><bdi dir="ltr">{k[2]}</bdi> · {k[3]}</span></span>
           <p set:html={withMail(answer)} />
         </details>
       ))}
@@ -49,7 +49,7 @@ const word = ([c, w]: string[]) => w.replace(c, `<em>${c}</em>`);
     <div class="faq-stage" aria-hidden="true" data-k={ask.join('|')}>
       <div class="cell big"><div class="stage-char"></div></div>
       <p class="stage-word"><b lang="zh-CN" set:html={word(ask)} /> <span class="py">{ask[2]}</span> <span class="mean">{ask[3]}</span></p>
-      <p class="stage-set-l">{F.set} · <span class="n">0</span>/{items.length}</p>
+      <p class="stage-set-l">{F.set} · <bdi dir="ltr"><span class="n">0</span>/{items.length}</bdi></p>
       <div class="stage-set">{items.map(({ word }) => <span lang="zh-CN">{word[0]}</span>)}</div>
     </div>
     </div>

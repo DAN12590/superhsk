@@ -1,7 +1,7 @@
 import { DOC_LANGS } from './copy/docs';
 
-/** The site speaks the app's ten languages. English is the default, at the root. */
-export const LANGS = ['en', 'es', 'pt', 'fr', 'de', 'it', 'pl', 'vi', 'th', 'id'] as const;
+/** English is the default site language, at the root. */
+export const LANGS = ['en', 'es', 'pt', 'fr', 'de', 'it', 'pl', 'vi', 'th', 'id', 'ar'] as const;
 export type Lang = (typeof LANGS)[number];
 export type DocLang = (typeof DOC_LANGS)[number];
 export type Page = 'home' | 'method' | 'levels' | 'faq' | 'privacy' | 'terms' | 'legal';

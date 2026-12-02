@@ -9,6 +9,7 @@ import pl from './pl';
 import vi from './vi';
 import th from './th';
 import id from './id';
+import ar from './ar';
 
-export const docCopy = { en, es, pt, fr, de, it, pl, vi, th, id } satisfies Partial<Record<Lang, DocCopy>>;
+export const docCopy = { en, es, pt, fr, de, it, pl, vi, th, id, ar } satisfies Partial<Record<Lang, DocCopy>>;
 export const DOC_LANGS = Object.keys(docCopy) as (keyof typeof docCopy)[];

@@ -1,4 +1,5 @@
 ---
+import { existsSync } from 'node:fs';
 import Base from '../layouts/Base.astro';
 import Build from './Build.astro';
 import Cinema from './Cinema.astro';
@@ -10,13 +11,16 @@ import { url, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = copy[lang];
+// Keep the level label together when the Arabic title is animated line by line.
+const [heroTitle, heroLevel, titleEnd] = lang === 'ar' ? t.hero.title.split(/(HSK\u00a0\d+)/) : [t.hero.title];
 const word = ['学', '中', '文'];
 const words: [string, string][] = [
   ['你好', 'nǐ hǎo'], ['谢谢', 'xièxie'], ['朋友', 'péngyou'], ['咖啡', 'kāfēi'], ['学习', 'xuéxí'],
   ['今天', 'jīntiān'], ['喜欢', 'xǐhuan'], ['中国', 'Zhōngguó'], ['旅游', 'lǚyóu'], ['加油', 'jiāyóu'],
 ];
 const tones = [['mā', '妈'], ['má', '麻'], ['mǎ', '马'], ['mà', '骂']];
-const shot = (name: string) => url(`shots/${lang}/${name}.webp`);
+const shotLang = lang === 'ar' && !existsSync('public/shots/ar') ? 'en' : lang;
+const shot = (name: string) => url(`shots/${shotLang}/${name}.webp`);
 // Chao tone letters on a 1–5 scale, drawn left to right: 55, 35, 214, 51.
 const contours = ['M10 10 L190 10', 'M10 50 L190 10', 'M10 70 C50 98 95 98 190 30', 'M10 10 L190 90'];
 ---
@@ -25,7 +29,7 @@ const contours = ['M10 10 L190 10', 'M10 50 L190 10', 'M10 70 C50 98 95 98 190 3
     <Cinema lang={lang}>
     <section class="hero">
       <div class="hero-text">
-        <h1>{t.hero.title}</h1>
+        <h1>{heroTitle}{heroLevel && <bdi class="hero-level" dir="ltr">{heroLevel}</bdi>}{titleEnd}</h1>
         <p class="lead">{t.hero.lead}</p>
         <PlayBadge lang={lang} />
         <ul class="chips">{t.hero.chips.map((c) => <li>{c}</li>)}</ul>
@@ -41,7 +45,7 @@ const contours = ['M10 10 L190 10', 'M10 50 L190 10', 'M10 70 C50 98 95 98 190 3
     </section>
     </Cinema>
 
-    <Tour lang={lang} />
+    <Tour lang={lang} shot={shot} />
 
     <section class="block free">
       <div class="head">
@@ -55,9 +59,9 @@ const contours = ['M10 10 L190 10', 'M10 50 L190 10', 'M10 70 C50 98 95 98 190 3
       </div>
     </section>
 
-    <div class="ribbon" aria-hidden="true">
+    <div class="ribbon" dir="ltr" aria-hidden="true">
       <div class="ribbon-track">
-        {[0, 1].map(() => words.map(([hz, py], i) => <span class="rw"><b lang="zh-CN">{hz}</b><i>{py}</i><em>{t.ribbon[i]}</em></span>))}
+        {[0, 1].map(() => words.map(([hz, py], i) => <span class="rw"><b lang="zh-CN">{hz}</b><i>{py}</i><em dir={lang === 'ar' ? 'rtl' : undefined}>{t.ribbon[i]}</em></span>))}
       </div>
     </div>
 
@@ -67,7 +71,7 @@ const contours = ['M10 10 L190 10', 'M10 50 L190 10', 'M10 70 C50 98 95 98 190 3
         <p>{t.try.lead}</p>
       </div>
       <figure class="sheet" aria-label={t.try.caption}>
-        <div class="row">
+        <div class="row" dir="ltr">
           {word.map((hz) => (
             <div class="cell big">
               <div class="writer" data-char={hz}><span class="fallback">{hz}</span></div>

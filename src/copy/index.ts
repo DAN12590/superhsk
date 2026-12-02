@@ -10,6 +10,7 @@ import pl from './pl';
 import vi from './vi';
 import th from './th';
 import id from './id';
+import ar from './ar';
 
-export const copy: Record<Lang, Copy> = { en, es, pt, fr, de, it, pl, vi, th, id };
+export const copy: Record<Lang, Copy> = { en, es, pt, fr, de, it, pl, vi, th, id, ar };
 export type { Copy };

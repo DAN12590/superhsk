@@ -21,7 +21,7 @@ export default {
       ['Pratiquez ce que vous voulez', 'Grammaire, lectures par niveau, une bibliothèque d’histoires, l’entraîneur de tons et l’écriture, quand vous en avez envie.'],
     ],
   },
-  stats: { label: 'Le cours en chiffres', items: [['162', 'unités'], ['1800', 'leçons'], ['6', 'niveaux HSK'], ['10', 'langues']] },
+  stats: { label: 'Le cours en chiffres', items: [['162', 'unités'], ['1800', 'leçons'], ['6', 'niveaux HSK'], ['11', 'langues']] },
   free: {
     title: 'Tout le cours est gratuit.',
     text: 'Chaque unité, chaque examen et chaque révision, de votre premier 你好 au HSK 6, sans leçon bloquée derrière un paiement. Pro est optionnel et ajoute des extras comme zéro publicité et des examens blancs du HSK.',

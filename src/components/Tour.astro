@@ -5,10 +5,10 @@
  * made by tools/shots.mjs).
  */
 import { copy } from '../copy';
-import { url, type Lang } from '../i18n';
+import type { Lang } from '../i18n';
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props { lang: Lang; shot: (name: string) => string }
+const { lang, shot } = Astro.props;
 const T = copy[lang].tour;
 const shots = ['l2', 'tone', 'writing', 'roleplay', 'laoshi', 'practice'];
 // A big brush character behind the phone for each step: learn, listen, write, speak, ask, practise.
@@ -31,7 +31,7 @@ const glyphs = ['学', '听', '写', '说', '问', '练'];
     </div>
     <div class="phone tour-phone">
       {T.steps.map(([title], i) => (
-        <img class={`shot ${i === 0 ? 'on' : ''}`} src={url(`shots/${lang}/${shots[i]}.webp`)} alt={title} width="720" height="1560" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+        <img class={`shot ${i === 0 ? 'on' : ''}`} src={shot(shots[i])} alt={title} width="720" height="1560" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
       ))}
     </div>
   </div>

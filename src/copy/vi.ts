@@ -21,7 +21,7 @@ export default {
       ['Luyện những gì bạn thích', 'Ngữ pháp, bài đọc theo cấp độ, thư viện truyện, luyện thanh điệu và luyện viết, bất cứ lúc nào bạn muốn.'],
     ],
   },
-  stats: { label: 'Khóa học qua những con số', items: [['162', 'chủ đề'], ['1800', 'bài học'], ['6', 'cấp HSK'], ['10', 'ngôn ngữ']] },
+  stats: { label: 'Khóa học qua những con số', items: [['162', 'chủ đề'], ['1800', 'bài học'], ['6', 'cấp HSK'], ['11', 'ngôn ngữ']] },
   free: {
     title: 'Toàn bộ khóa học miễn phí.',
     text: 'Mọi chủ đề, mọi bài thi và mọi lượt ôn tập, từ câu 你好 đầu tiên đến HSK 6, không có bài nào bị khóa sau một khoản thanh toán. Pro là tùy chọn, thêm những tiện ích như không quảng cáo và thi thử HSK.',
