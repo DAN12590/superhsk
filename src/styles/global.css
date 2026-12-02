@@ -71,8 +71,8 @@ body:not(.home) > .bar.stuck { margin-bottom: calc(2 * (var(--bar-padding) - 10p
   display: flex; gap: clamp(12px, 2vw, 28px); margin-inline-start: auto;
   font-weight: 500; font-size: 1rem;
 }
-.bar-nav a, .bar-panel a, .foot-nav > a:not(.bar-cta) { text-decoration: none; color: var(--muted); }
-:is(.bar-nav, .bar-panel, .foot-nav) a:not(.bar-cta):is(:hover, [aria-current]) { color: var(--ink); }
+.bar-nav a, .bar-panel a, .foot-nav a { text-decoration: none; color: var(--muted); }
+:is(.bar-nav, .bar-panel, .foot-nav) a:is(:hover, [aria-current]) { color: var(--ink); }
 .bar-language { position: relative; }
 .bar-toggle {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -199,14 +199,34 @@ body:not(.home) > .bar.stuck { margin-bottom: calc(2 * (var(--bar-padding) - 10p
 
 /* ——— footer ——— */
 .foot {
-  display: flex; flex-wrap: wrap; gap: 14px 32px; align-items: center;
+  position: relative; overflow: hidden; display: grid; gap: clamp(36px, 5vw, 56px);
   /* The bottom padding keeps the last links clear of the back-to-top button. */
-  margin-top: clamp(96px, 12vw, 160px); padding: 28px var(--gutter) 112px;
-  border-top: 2px solid var(--grid); color: var(--muted); font-size: 1rem;
+  margin-top: clamp(96px, 12vw, 160px); padding: clamp(44px, 6vw, 72px) var(--gutter) 112px;
+  border-top: 1px solid var(--grid); color: var(--muted); font-size: 1rem;
 }
-.foot .mark { color: var(--ink); font-size: 1rem; margin-right: auto; }
-.foot .seal { width: 26px; height: 26px; font-size: 16px; }
-.foot-nav { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-bottom: 10px; }
+/* A large, faint brush character behind the footer, in the spirit of the page background. */
+.foot-ink {
+  position: absolute; right: clamp(-40px, -2vw, -10px); bottom: -0.18em; z-index: -1;
+  font: 700 clamp(220px, 30vw, 420px)/1 'Noto Serif SC', serif; color: var(--ink); opacity: 0.045;
+  pointer-events: none; user-select: none;
+}
+.foot-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 36px 64px; }
+.foot-brand { display: grid; gap: 18px; justify-items: start; max-width: 28rem; }
+.foot .mark { color: var(--ink); font-size: 1.125rem; }
+.foot .seal { width: 32px; height: 32px; font-size: 19px; }
+.foot-tag { color: var(--ink); font-size: clamp(1.375rem, 2.4vw, 1.75rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; }
+.foot-nav { display: grid; gap: 14px; padding-top: 6px; font-weight: 500; font-size: 1.0625rem; }
+.foot-bottom {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 32px;
+  padding-top: 22px; border-top: 1px solid var(--guide); font-size: 0.9rem;
+}
+.foot-bottom a { color: var(--muted); text-decoration: none; }
+.foot-bottom a:hover, .foot-legal a[aria-current] { color: var(--ink); }
+.foot-bottom a[href^='mailto'] { text-decoration: underline; text-decoration-color: var(--guide); }
+.foot-legal { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+@media (max-width: 600px) {
+  .foot-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 32px; width: 100%; padding-top: 0; }
+}
 .langs a { text-decoration: none; }
 .langs a:hover { color: var(--ink); }
 .langs a[aria-current] { color: var(--ink); font-weight: 600; }

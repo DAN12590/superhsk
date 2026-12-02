@@ -127,15 +127,25 @@ const badge = copy[lang].badge;
     <slot />
   </div>
   <footer class="foot">
-    <nav class="foot-nav" aria-label={f.menu}>
-      {navLinks.map(({ href, label, current }) => <a href={href} aria-current={current}>{label}</a>)}
-      <a class="bar-cta" href={download}><span class="cta-small">{badge.small}</span> <b>{badge.big}</b></a>
-    </nav>
-    <span class="mark small"><span class="seal" aria-hidden="true">汉</span>SuperHSK</span>
-    <span>{f.contact}: <a href={`mailto:${EMAIL}`}>{EMAIL}</a></span>
-    <a href={url(route(lang, 'privacy'))} aria-current={page === 'privacy' ? 'page' : undefined}>{f.privacy}</a>
-    <a href={url(route(lang, 'terms'))} aria-current={page === 'terms' ? 'page' : undefined}>{f.terms}</a>
-    <a href={url(route(lang, 'legal'))} aria-current={page === 'legal' ? 'page' : undefined}>{f.legal}</a>
+    <span class="foot-ink" aria-hidden="true" lang="zh-CN">学</span>
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="mark" href={home}><span class="seal" aria-hidden="true">汉</span>SuperHSK</a>
+        <p class="foot-tag">{copy[lang].hero.title}</p>
+        <a class="bar-cta" href={download}><span class="cta-small">{badge.small}</span> <b>{badge.big}</b></a>
+      </div>
+      <nav class="foot-nav" aria-label={f.menu}>
+        {navLinks.map(({ href, label, current }) => <a href={href} aria-current={current}>{label}</a>)}
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>{f.contact}: <a href={`mailto:${EMAIL}`}>{EMAIL}</a></span>
+      <nav class="foot-legal" aria-label={f.legal}>
+        <a href={url(route(lang, 'privacy'))} aria-current={page === 'privacy' ? 'page' : undefined}>{f.privacy}</a>
+        <a href={url(route(lang, 'terms'))} aria-current={page === 'terms' ? 'page' : undefined}>{f.terms}</a>
+        <a href={url(route(lang, 'legal'))} aria-current={page === 'legal' ? 'page' : undefined}>{f.legal}</a>
+      </nav>
+    </div>
   </footer>
   <button class="totop" type="button" aria-label={f.top}>
     <svg viewBox="0 0 48 48" aria-hidden="true"><circle class="ring-bg" cx="24" cy="24" r="21" /><circle class="ring" cx="24" cy="24" r="21" pathLength="1" /><path class="arrow" d="M24 32V17M17 23l7-7 7 7" /></svg>
