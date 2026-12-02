@@ -23,7 +23,7 @@ const en = {
       ['Practise what you like', 'Grammar, graded readings, a library of stories, the tone trainer and writing, whenever you feel like it.'],
     ],
   },
-  stats: { label: 'The course in numbers', items: [['162', 'units'], ['1800', 'lessons'], ['6', 'HSK levels'], ['10', 'languages']] },
+  stats: { label: 'The course in numbers', items: [['162', 'units'], ['1800', 'lessons'], ['6', 'HSK levels'], ['11', 'languages']] },
   free: {
     title: 'The whole course is free.',
     text: 'Every unit, every exam and every review, from your first 你好 to HSK 6, with no lessons locked behind a paywall. Pro is optional and adds extras such as no ads and HSK mock exams.',

@@ -21,7 +21,7 @@ export default {
       ['Latih apa yang kamu suka', 'Tata bahasa, bacaan berjenjang, perpustakaan cerita, latihan nada, dan menulis, kapan pun kamu mau.'],
     ],
   },
-  stats: { label: 'Kursus dalam angka', items: [['162', 'unit'], ['1800', 'pelajaran'], ['6', 'level HSK'], ['10', 'bahasa']] },
+  stats: { label: 'Kursus dalam angka', items: [['162', 'unit'], ['1800', 'pelajaran'], ['6', 'level HSK'], ['11', 'bahasa']] },
   free: {
     title: 'Seluruh kursus gratis.',
     text: 'Setiap unit, setiap ujian, dan setiap ulasan, dari 你好 pertamamu sampai HSK 6, tanpa pelajaran yang dikunci di balik pembayaran. Pro bersifat opsional dan menambahkan ekstra seperti tanpa iklan dan simulasi ujian HSK.',

@@ -21,7 +21,7 @@ export default {
       ['Übe, was du willst', 'Grammatik, Lesetexte nach Niveau, eine Bibliothek mit Geschichten, das Tontraining und das Schreiben, wann immer du Lust hast.'],
     ],
   },
-  stats: { label: 'Der Kurs in Zahlen', items: [['162', 'Einheiten'], ['1800', 'Lektionen'], ['6', 'HSK-Stufen'], ['10', 'Sprachen']] },
+  stats: { label: 'Der Kurs in Zahlen', items: [['162', 'Einheiten'], ['1800', 'Lektionen'], ['6', 'HSK-Stufen'], ['11', 'Sprachen']] },
   free: {
     title: 'Der ganze Kurs ist kostenlos.',
     text: 'Jede Einheit, jede Prüfung und jede Wiederholung, vom ersten 你好 bis HSK 6, ohne Lektionen hinter einer Bezahlschranke. Pro ist optional und bietet Extras wie keine Werbung und HSK-Probeprüfungen.',
