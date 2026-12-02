@@ -37,7 +37,7 @@ body > header, body > .page, body > footer { position: relative; z-index: 1; }
 
 /* ——— back to top ——— */
 .totop {
-  position: fixed; right: clamp(16px, 3vw, 32px); bottom: clamp(16px, 3vw, 32px); z-index: 45;
+  position: fixed; inset-inline-end: clamp(16px, 3vw, 32px); bottom: clamp(16px, 3vw, 32px); z-index: 45;
   width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
   background: var(--paper); box-shadow: 0 10px 30px -10px rgb(40 20 5 / 0.45), 0 0 0 1px var(--guide);
   opacity: 0; visibility: hidden; transform: translateY(16px) scale(0.9);
@@ -53,9 +53,9 @@ body > header, body > .page, body > footer { position: relative; z-index: 1; }
 /* ——— the ribbon of words ——— */
 .ribbon {
   margin-top: clamp(24px, 4vw, 56px); padding: 22px 0; overflow: hidden;
-  background: var(--seal); color: var(--on-seal); rotate: -1.5deg; width: 104%; margin-left: -2%;
+  background: var(--seal); color: var(--on-seal); rotate: -1.5deg; width: 104%; margin-inline: -2%;
 }
-.ribbon-track { display: flex; width: max-content; gap: 48px; padding-right: 48px; }
+.ribbon-track { display: flex; width: max-content; gap: 48px; padding-inline-end: 48px; }
 .rw { display: inline-flex; align-items: baseline; gap: 10px; white-space: nowrap; }
 .rw b { font: 700 1.9rem/1 'Noto Serif SC', serif; }
 .rw i { font-style: normal; font-weight: 600; opacity: 0.85; }
@@ -67,13 +67,13 @@ body > header, body > .page, body > footer { position: relative; z-index: 1; }
   margin: clamp(48px, 7vw, 100px) var(--gutter) 0; border-top: 2px solid var(--grid); border-bottom: 2px solid var(--grid);
 }
 .stat { padding: clamp(24px, 3.5vw, 44px) 20px; display: grid; gap: 6px; }
-.stat + .stat { border-left: 1px solid var(--guide); }
+.stat + .stat { border-inline-start: 1px solid var(--guide); }
 .num { font-size: clamp(2.6rem, 6vw, 5rem); font-weight: 600; letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums; }
 .stat:last-child .num { color: var(--seal); }
 .lbl { color: var(--muted); font-weight: 500; }
 @media (max-width: 760px) {
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .stat:nth-child(3) { border-left: 0; }
+  .stat:nth-child(3) { border-inline-start: 0; }
   .stat:nth-child(n+3) { border-top: 1px solid var(--guide); }
 }
 

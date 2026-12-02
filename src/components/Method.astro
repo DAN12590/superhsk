@@ -26,7 +26,7 @@ const samples = [
     <div class="method">
       <div class="stage" aria-hidden="true">
         <div class="cell big"><div class="stage-char" data-char={samples[0][0]}></div></div>
-        <p class="stage-n"><b>1</b> / {M.steps.length}</p>
+        <p class="stage-n" dir="ltr"><b>1</b> / {M.steps.length}</p>
       </div>
       <ol class="steps">
         {M.steps.map((s, i) => {
@@ -38,7 +38,7 @@ const samples = [
                 <span class="n">{i + 1}</span>
                 <h2>{s.title}</h2>
                 <p>{s.text}</p>
-                {sample && <p class="sample" lang="zh-CN">{sample}</p>}
+                {sample && <p class="sample" lang="zh-CN"><bdi dir="ltr">{sample}</bdi></p>}
               </div>
             </li>
           );

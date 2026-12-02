@@ -16,7 +16,7 @@ button { font: inherit; color: inherit; }
 .prompt { color: var(--ink); font-weight: 600; }
 .again { background: none; border: 0; padding: 0; color: var(--jade); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
 @media (max-width: 620px) {
-  .row .turn { grid-column: 1 / -1; width: 100%; border-left-width: 2px; border-top-width: 0; }
+  .row .turn { grid-column: 1 / -1; width: 100%; border-inline-start-width: 2px; border-top-width: 0; }
 }
 
 /* ——— tones ——— */
@@ -29,11 +29,11 @@ button { font: inherit; color: inherit; }
 @keyframes tone { to { stroke-dashoffset: 0; } }
 .keys { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 560px; }
 .key {
-  display: grid; gap: 2px; justify-items: start; text-align: left; cursor: pointer;
+  display: grid; gap: 2px; justify-items: start; text-align: start; cursor: pointer;
   padding: 16px 14px; background: none; border: 2px solid var(--grid);
   transition: background 0.2s, border-color 0.2s;
 }
-.key + .key { border-left-width: 0; }
+.key + .key { border-inline-start-width: 0; }
 .key .py { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; }
 .key .hz { font: 700 1.75rem/1.2 'Noto Serif SC', serif; color: var(--jade); }
 .key .mn { color: var(--muted); font-size: 0.9375rem; }
@@ -43,7 +43,7 @@ button { font: inherit; color: inherit; }
 .novoice { color: var(--muted); font-size: 0.9375rem; }
 @media (max-width: 620px) {
   .keys { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .key:nth-child(3) { border-left-width: 2px; }
+  .key:nth-child(3) { border-inline-start-width: 2px; }
   .key:nth-child(n+3) { border-top-width: 0; }
 }
 
@@ -54,7 +54,7 @@ button { font: inherit; color: inherit; }
   padding-bottom: 56px;
 }
 .steps li::before, .steps li::after {
-  content: ''; position: absolute; left: 31px; top: 70px; bottom: 6px; width: 2px; background: var(--guide);
+  content: ''; position: absolute; inset-inline-start: 31px; top: 70px; bottom: 6px; width: 2px; background: var(--guide);
 }
 .steps li::after { background: var(--jade); transform-origin: top; }
 @supports (animation-timeline: view()) {
@@ -68,12 +68,12 @@ button { font: inherit; color: inherit; }
 .steps h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); letter-spacing: -0.02em; margin-top: 2px; }
 .steps .body p { margin-top: 10px; color: var(--muted); max-width: 32rem; }
 .sample { font: 500 1.375rem/1.4 'Noto Serif SC', serif; padding-top: 30px; color: var(--ink); }
-.after { max-width: var(--measure); font-size: 1.25rem; padding-left: 22px; border-left: 4px solid var(--jade); }
+.after { max-width: var(--measure); font-size: 1.25rem; padding-inline-start: 22px; border-inline-start: 4px solid var(--jade); }
 @media (max-width: 760px) {
   .steps li { grid-template-columns: 52px minmax(0, 1fr); gap: 18px; }
   .steps .cell { width: 52px; }
   .steps .cell span { font-size: 28px; }
-  .steps li::before, .steps li::after { left: 25px; top: 58px; }
+  .steps li::before, .steps li::after { inset-inline-start: 25px; top: 58px; }
   .sample { grid-column: 2; padding-top: 0; }
 }
 
@@ -83,16 +83,17 @@ button { font: inherit; color: inherit; }
 .lv-head .state { display: inline-block; margin-top: 12px; font-weight: 600; color: var(--jade); }
 .later .lv-head .state { color: var(--muted); }
 .lv-head p { margin-top: 14px; color: var(--muted); max-width: 26rem; }
-.words { list-style: none; margin: 0; padding: 0 0 0 2px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.words li { border: 2px solid var(--grid); margin: 0 0 -2px -2px; }
-.word { position: relative; display: block; width: 100%; aspect-ratio: 1; background: none; border: 0; cursor: pointer; padding: 0; }
+.words { list-style: none; margin: 0; padding: 0; padding-inline-start: 2px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.words li { border: 2px solid var(--grid); margin-block-end: -2px; margin-inline-start: -2px; }
+.word { --word-turn: 180deg; position: relative; display: block; width: 100%; aspect-ratio: 1; background: none; border: 0; cursor: pointer; padding: 0; }
+[dir='rtl'] .word { --word-turn: -180deg; }
 .word .front, .word .back {
   position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 4px; padding: 8px;
   backface-visibility: hidden; transition: transform 0.5s cubic-bezier(0.3, 0.7, 0.2, 1);
 }
-.word .back { transform: perspective(600px) rotateY(180deg); background: var(--ink); color: var(--paper); font-weight: 600; font-size: 1.0625rem; text-align: center; }
+.word .back { transform: perspective(600px) rotateY(var(--word-turn)); background: var(--ink); color: var(--paper); font-weight: 600; font-size: 1.0625rem; text-align: center; }
 .word .front { transform: perspective(600px) rotateY(0); }
-.word[aria-pressed='true'] .front { transform: perspective(600px) rotateY(-180deg); }
+.word[aria-pressed='true'] .front { transform: perspective(600px) rotateY(calc(-1 * var(--word-turn))); }
 .word[aria-pressed='true'] .back { transform: perspective(600px) rotateY(0); }
 .word .hz { font: 700 clamp(1.75rem, 3.4vw, 2.6rem)/1.1 'Noto Serif SC', serif; }
 .word .py { color: var(--muted); font-size: 0.9375rem; }
@@ -141,7 +142,7 @@ button { font: inherit; color: inherit; }
 .method .sample { padding-top: 14px; }
 @media (min-width: 861px) {
   .method .steps .cell { visibility: hidden; }
-  .method .steps li::before, .method .steps li::after { left: 31px; top: 12px; }
+  .method .steps li::before, .method .steps li::after { inset-inline-start: 31px; top: 12px; }
 }
 @media (max-width: 860px) {
   .method { grid-template-columns: minmax(0, 1fr); }
@@ -162,7 +163,7 @@ button { font: inherit; color: inherit; }
 .stair-w { font-weight: 600; font-variant-numeric: tabular-nums; font-size: 1.25rem; }
 .stair-l { opacity: 0.8; font-size: 0.9rem; }
 .level { position: relative; }
-.lv-big { position: absolute; right: 0; top: 0.1em; z-index: -1; font-size: clamp(10rem, 26vw, 22rem); font-weight: 700; line-height: 0.8; letter-spacing: -0.08em; color: transparent; -webkit-text-stroke: 2px var(--guide); pointer-events: none; }
+.lv-big { position: absolute; inset-inline-end: 0; top: 0.1em; z-index: -1; font-size: clamp(10rem, 26vw, 22rem); font-weight: 700; line-height: 0.8; letter-spacing: -0.08em; color: transparent; -webkit-text-stroke: 2px var(--guide); pointer-events: none; }
 @media (max-width: 520px) { .stair { padding: 10px 6px; } .stair-n { font-size: 1.6rem; } .stair-w { font-size: 0.9rem; } .stair-l { font-size: 0.75rem; } }
 
 /* ——— faq: the questions on the left; the cell on the right writes the character of the open one ——— */
