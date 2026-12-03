@@ -1,5 +1,4 @@
 ---
-import { existsSync } from 'node:fs';
 import Base from '../layouts/Base.astro';
 import Build from './Build.astro';
 import Cinema from './Cinema.astro';
@@ -19,8 +18,7 @@ const words: [string, string][] = [
   ['今天', 'jīntiān'], ['喜欢', 'xǐhuan'], ['中国', 'Zhōngguó'], ['旅游', 'lǚyóu'], ['加油', 'jiāyóu'],
 ];
 const tones = [['mā', '妈'], ['má', '麻'], ['mǎ', '马'], ['mà', '骂']];
-const shotLang = lang === 'ar' && !existsSync('public/shots/ar') ? 'en' : lang;
-const shot = (name: string) => url(`shots/${shotLang}/${name}.webp`);
+const shot = (name: string) => url(`shots/${lang}/${name}.webp`);
 // Chao tone letters on a 1–5 scale, drawn left to right: 55, 35, 214, 51.
 const contours = ['M10 10 L190 10', 'M10 50 L190 10', 'M10 70 C50 98 95 98 190 30', 'M10 10 L190 90'];
 ---
