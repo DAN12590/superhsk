@@ -1,0 +1,6 @@
+---
+interface Props { text: string; examples: string[] }
+const { text, examples } = Astro.props;
+const parts = text.split(new RegExp(`(${examples.join('|')})`));
+---
+{parts.map((part, i) => i % 2 ? <span class="chinese-example" lang="zh-CN">{part}</span> : part)}

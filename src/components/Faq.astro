@@ -47,7 +47,7 @@ const word = ([c, w]: string[]) => w.replace(c, `<em>${c}</em>`);
       ))}
     </div>
     <div class="faq-stage" aria-hidden="true" data-k={ask.join('|')}>
-      <div class="cell big"><div class="stage-char"></div></div>
+      <div class="cell big" lang="zh-CN"><div class="stage-char"></div></div>
       <p class="stage-word"><b lang="zh-CN" set:html={word(ask)} /> <span class="py">{ask[2]}</span> <span class="mean">{ask[3]}</span></p>
       <p class="stage-set-l">{F.set} · <bdi dir="ltr"><span class="n">0</span>/{items.length}</bdi></p>
       <div class="stage-set">{items.map(({ word }) => <span lang="zh-CN">{word[0]}</span>)}</div>

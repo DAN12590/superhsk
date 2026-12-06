@@ -25,7 +25,7 @@ const samples = [
     </header>
     <div class="method">
       <div class="stage" aria-hidden="true">
-        <div class="cell big"><div class="stage-char" data-char={samples[0][0]}></div></div>
+        <div class="cell big" lang="zh-CN"><div class="stage-char" data-char={samples[0][0]}></div></div>
         <p class="stage-n" dir="ltr"><b>1</b> / {M.steps.length}</p>
       </div>
       <ol class="steps">
@@ -33,7 +33,7 @@ const samples = [
           const [hz, sample] = samples[i];
           return (
             <li data-hz={hz} data-i={i + 1}>
-              <div class="cell small" aria-hidden="true"><span>{hz}</span></div>
+              <div class="cell small" aria-hidden="true" lang="zh-CN"><span>{hz}</span></div>
               <div class="body">
                 <span class="n">{i + 1}</span>
                 <h2>{s.title}</h2>

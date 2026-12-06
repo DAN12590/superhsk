@@ -1,6 +1,9 @@
 ---
+import { existsSync } from 'node:fs';
+import { publicDir } from 'astro:config/server';
 import Base from '../layouts/Base.astro';
 import Build from './Build.astro';
+import ChineseExamples from './ChineseExamples.astro';
 import Cinema from './Cinema.astro';
 import Tour from './Tour.astro';
 import PlayBadge from './PlayBadge.astro';
@@ -10,15 +13,20 @@ import { url, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = copy[lang];
-// Keep the level label together when the Arabic title is animated line by line.
-const [heroTitle, heroLevel, titleEnd] = lang === 'ar' ? t.hero.title.split(/(HSK\u00a0\d+)/) : [t.hero.title];
+// Keep the level label together in titles that tend to wrap around it.
+const [heroTitle, heroLevel, titleEnd] = ['ar', 'ko', 'ja'].includes(lang)
+  ? t.hero.title.split(/(HSK[ \u00a0]\d+(?:급까지|級まで)?)/)
+  : [t.hero.title];
 const word = ['学', '中', '文'];
 const words: [string, string][] = [
   ['你好', 'nǐ hǎo'], ['谢谢', 'xièxie'], ['朋友', 'péngyou'], ['咖啡', 'kāfēi'], ['学习', 'xuéxí'],
   ['今天', 'jīntiān'], ['喜欢', 'xǐhuan'], ['中国', 'Zhōngguó'], ['旅游', 'lǚyóu'], ['加油', 'jiāyóu'],
 ];
 const tones = [['mā', '妈'], ['má', '麻'], ['mǎ', '马'], ['mà', '骂']];
-const shot = (name: string) => url(`shots/${lang}/${name}.webp`);
+function shot(name: string) {
+  const path = `shots/${lang}/${name}.webp`;
+  return url(existsSync(new URL(path, publicDir)) ? path : `shots/en/${name}.webp`);
+}
 // Chao tone letters on a 1–5 scale, drawn left to right: 55, 35, 214, 51.
 const contours = ['M10 10 L190 10', 'M10 50 L190 10', 'M10 70 C50 98 95 98 190 30', 'M10 10 L190 90'];
 ---
@@ -48,7 +56,7 @@ const contours = ['M10 10 L190 10', 'M10 50 L190 10', 'M10 70 C50 98 95 98 190 3
     <section class="block free">
       <div class="head">
         <h2>{t.free.title}</h2>
-        <p>{t.free.text}</p>
+        <p><ChineseExamples text={t.free.text} examples={['你好']} /></p>
       </div>
       <div class="stats" aria-label={t.stats.label}>
         {t.stats.items.map(([n, label]) => (
@@ -66,10 +74,10 @@ const contours = ['M10 10 L190 10', 'M10 50 L190 10', 'M10 70 C50 98 95 98 190 3
     <section class="block try">
       <div class="head">
         <h2>{t.try.title}</h2>
-        <p>{t.try.lead}</p>
+        <p><ChineseExamples text={t.try.lead} examples={['学中文', '学']} /></p>
       </div>
       <figure class="sheet" aria-label={t.try.caption}>
-        <div class="row" dir="ltr">
+        <div class="row" dir="ltr" lang="zh-CN">
           {word.map((hz) => (
             <div class="cell big">
               <div class="writer" data-char={hz}><span class="fallback">{hz}</span></div>
@@ -79,7 +87,8 @@ const contours = ['M10 10 L190 10', 'M10 50 L190 10', 'M10 70 C50 98 95 98 190 3
         </div>
         <figcaption>
           <span class="say" data-done={t.try.done}>{t.try.caption}</span>
-          <span class="prompt" role="status" data-text={t.try.yourTurn}></span>
+          <span class="prompt" role="status"></span>
+          <template class="prompt-text"><ChineseExamples text={t.try.yourTurn} examples={['学']} /></template>
           <button class="again" type="button" hidden>{t.try.again}</button>
         </figcaption>
       </figure>
@@ -100,7 +109,7 @@ const contours = ['M10 10 L190 10', 'M10 50 L190 10', 'M10 70 C50 98 95 98 190 3
           {tones.map(([py, hz], i) => (
             <button type="button" class="key" data-tone={i + 1} data-audio={url(`audio/ma${i + 1}.mp3`)}>
               <span class="py">{py}</span>
-              <span class="hz">{hz}</span>
+              <span class="hz" lang="zh-CN">{hz}</span>
               <span class="mn">{t.tones.meanings[i]}</span>
             </button>
           ))}
@@ -126,7 +135,7 @@ const contours = ['M10 10 L190 10', 'M10 50 L190 10', 'M10 70 C50 98 95 98 190 3
 
     <section class="final" id="download">
       <div class="final-text">
-        <h2>{t.final.title}</h2>
+        <h2><ChineseExamples text={t.final.title} examples={['你好']} /></h2>
         <p>{t.final.lead}</p>
         <PlayBadge lang={lang} />
       </div>
@@ -167,6 +176,7 @@ const contours = ['M10 10 L190 10', 'M10 50 L190 10', 'M10 70 C50 98 95 98 190 3
 
     const quizEl = sheet.querySelector<HTMLElement>('.quiz')!;
     const prompt = sheet.querySelector<HTMLElement>('.prompt')!;
+    const promptText = sheet.querySelector<HTMLTemplateElement>('.prompt-text')!;
     const say = sheet.querySelector<HTMLElement>('.say')!;
     const again = sheet.querySelector<HTMLButtonElement>('.again')!;
     const size = quizEl.clientWidth;
@@ -179,7 +189,7 @@ const contours = ['M10 10 L190 10', 'M10 50 L190 10', 'M10 70 C50 98 95 98 190 3
 
     const startQuiz = () => {
       quizEl.closest('.cell')!.classList.add('active');
-      prompt.textContent = prompt.dataset.text!;
+      prompt.replaceChildren(promptText.content.cloneNode(true));
       say.hidden = true;
       again.hidden = true;
       quiz.quiz({
