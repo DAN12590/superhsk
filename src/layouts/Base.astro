@@ -28,7 +28,7 @@ const others = pageLangs(page);
 // before or else to the first language of their browser the site has (the browser's language is
 // usually the system's). Pages that only exist in English and Spanish keep English for the rest.
 const here = Object.fromEntries(LANGS.map((l) => [l, url(route(l, page))]));
-const NAMES: Record<Lang, string> = { en: 'English', es: 'Español', pt: 'Português', fr: 'Français', de: 'Deutsch', it: 'Italiano', pl: 'Polski', vi: 'Tiếng Việt', th: 'ไทย', id: 'Bahasa Indonesia', ar: 'العربية' };
+const NAMES: Record<Lang, string> = { en: 'English', es: 'Español', pt: 'Português', fr: 'Français', de: 'Deutsch', it: 'Italiano', pl: 'Polski', vi: 'Tiếng Việt', th: 'ไทย', id: 'Bahasa Indonesia', ar: 'العربية', ko: '한국어', ja: '日本語' };
 const navLinks = NAV.map((p) => ({ href: url(route(lang, p)), label: labels[p], current: p === page ? 'page' as const : undefined }));
 const languageLinks = others.map((l) => ({ href: url(route(l, page)), hreflang: l, lang: l, 'data-lang': l, 'aria-current': l === lang ? 'true' as const : undefined }));
 const download = `${home}#download`;
@@ -100,7 +100,7 @@ const badge = copy[lang].badge;
 <body class={page === 'home' ? 'home' : undefined}>
   <Scenery />
   <header class="bar">
-    <a class="mark" href={home}><span class="seal" aria-hidden="true">汉</span>SuperHSK</a>
+    <a class="mark" href={home}><span class="seal" aria-hidden="true" lang="zh-CN">汉</span>SuperHSK</a>
     <nav class="bar-nav" aria-label={f.menu}>
       {navLinks.map(({ href, label, current }) => <a href={href} aria-current={current}>{label}</a>)}
     </nav>
@@ -130,7 +130,7 @@ const badge = copy[lang].badge;
     <span class="foot-ink" aria-hidden="true" lang="zh-CN">学</span>
     <div class="foot-top">
       <div class="foot-brand">
-        <a class="mark" href={home}><span class="seal" aria-hidden="true">汉</span>SuperHSK</a>
+        <a class="mark" href={home}><span class="seal" aria-hidden="true" lang="zh-CN">汉</span>SuperHSK</a>
         <p class="foot-tag">{copy[lang].hero.title}</p>
         <a class="bar-cta" href={download}><span class="cta-small">{badge.small}</span> <b>{badge.big}</b></a>
       </div>
