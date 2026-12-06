@@ -21,7 +21,7 @@ export default {
       ['Esercitati su ciò che vuoi', 'Grammatica, letture per livello, una biblioteca di storie, l’allenamento dei toni e la scrittura, quando ne hai voglia.'],
     ],
   },
-  stats: { label: 'Il corso in cifre', items: [['162', 'unità'], ['1800', 'lezioni'], ['6', 'livelli HSK'], ['11', 'lingue']] },
+  stats: { label: 'Il corso in cifre', items: [['162', 'unità'], ['1800', 'lezioni'], ['6', 'livelli HSK'], ['13', 'lingue']] },
   free: {
     title: 'Tutto il corso è gratuito.',
     text: 'Ogni unità, ogni esame e ogni ripasso, dal tuo primo 你好 all’HSK 6, senza lezioni bloccate da un pagamento. Pro è facoltativo e aggiunge extra come niente pubblicità e simulazioni dell’HSK.',
