@@ -43,7 +43,7 @@ body:lang(ja), .langs a:lang(ja) {
 }
 :is(html:lang(ko), html:lang(ja)) .chinese-example { font-family: 'Noto Serif SC', serif; }
 :is(h1, h2, h3, .hero .lead):lang(ko) { word-break: keep-all; }
-:is(h1, h2, h3):lang(ja) { line-break: strict; }
+:is(h1, h2, h3):lang(ja) { line-break: strict; word-break: auto-phrase; }
 .hero h1:lang(ja) { text-wrap: balance; }
 a { color: inherit; text-decoration-color: var(--grid); text-underline-offset: 0.2em; text-decoration-thickness: 2px; }
 a:hover { text-decoration-color: currentColor; }
