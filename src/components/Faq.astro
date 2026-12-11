@@ -29,8 +29,19 @@ const items = F.items.map(([question, answer, meaning], i) => ({
 const ask: [string, string, string, string] = ['问', '问', 'wèn', F.ask];
 /** The word with the character of the question marked. */
 const word = ([c, w]: string[]) => w.replace(c, `<em>${c}</em>`);
+/** The questions for search engines (schema.org FAQPage). */
+const faq = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  inLanguage: lang,
+  mainEntity: items.map(({ question, answer }) => ({
+    '@type': 'Question',
+    name: question,
+    acceptedAnswer: { '@type': 'Answer', text: answer.replace(/<[^>]+>/g, '') },
+  })),
+};
 ---
-<Base lang={lang} title={F.title} description={F.lead.replace('{mail}', '').trim()} page="faq">
+<Base lang={lang} title={F.title} description={F.description} page="faq" schema={[faq]}>
   <main class="inner">
     <header class="intro">
       <h1>{F.h1}</h1>

@@ -2,7 +2,7 @@ import type { DocCopy } from './en';
 
 const vi: DocCopy = {
   method: {
-    title: 'Một chủ đề diễn ra thế nào — SuperHSK',
+    title: 'Một chủ đề diễn ra thế nào: tiếng Trung qua 7 bước — SuperHSK',
     h1: 'Một chủ đề diễn ra thế nào',
     lead: 'Khóa học gồm nhiều chủ đề. Mỗi chủ đề xoay quanh một tình huống, như gọi món hay kể về gia đình, và hướng dẫn bạn qua cùng bảy bước.',
     steps: [
@@ -19,7 +19,7 @@ const vi: DocCopy = {
     levels: 'Xem các cấp độ',
   },
   levels: {
-    title: 'Cấp độ — SuperHSK',
+    title: 'Từ HSK 1 đến HSK 6: cấp độ, từ vựng và ngữ pháp — SuperHSK',
     h1: 'Các cấp độ',
     lead: 'HSK là kỳ thi tiếng Trung chính thức. Khóa học theo các cấp độ HSK 3.0 hiện hành, mỗi cấp độ tiếp nối cấp trước. Chạm vào một từ để xem nghĩa.',
     method: 'Xem một chủ đề diễn ra thế nào',
@@ -35,7 +35,8 @@ const vi: DocCopy = {
     ],
   },
   faq: {
-    title: 'Câu hỏi — SuperHSK',
+    title: 'Câu hỏi về việc học tiếng Trung — SuperHSK',
+    description: 'Tôi có cần biết tiếng Trung không? Có miễn phí không? Có giúp tôi ôn thi HSK không? Giải đáp về SuperHSK, khóa học tiếng Trung miễn phí trên Android.',
     h1: 'Câu hỏi',
     lead: 'Nếu bạn chưa tìm thấy câu trả lời, hãy viết cho chúng tôi. {mail}',
     ask: 'hỏi',

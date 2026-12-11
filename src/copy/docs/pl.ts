@@ -2,7 +2,7 @@ import type { DocCopy } from './en';
 
 const pl: DocCopy = {
   method: {
-    title: 'Jak wygląda dział — SuperHSK',
+    title: 'Jak wygląda dział: chiński w 7 krokach — SuperHSK',
     h1: 'Jak wygląda dział',
     lead: 'Kurs składa się z działów. Każdy dotyczy jednego tematu, na przykład zamawiania jedzenia albo opowiadania o rodzinie, i prowadzi przez te same siedem kroków.',
     steps: [
@@ -19,7 +19,7 @@ const pl: DocCopy = {
     levels: 'Zobacz poziomy',
   },
   levels: {
-    title: 'Poziomy — SuperHSK',
+    title: 'Od HSK 1 do HSK 6: poziomy, słówka i gramatyka — SuperHSK',
     h1: 'Poziomy',
     lead: 'HSK to oficjalny egzamin z języka chińskiego. Kurs obejmuje aktualne poziomy HSK 3.0, z których każdy opiera się na poprzednim. Dotknij słowa, aby zobaczyć jego znaczenie.',
     method: 'Zobacz, jak wygląda dział',
@@ -35,7 +35,8 @@ const pl: DocCopy = {
     ],
   },
   faq: {
-    title: 'Pytania — SuperHSK',
+    title: 'Pytania o naukę chińskiego — SuperHSK',
+    description: 'Czy muszę znać chiński? Czy to za darmo? Czy przygotuje mnie do egzaminu HSK? Odpowiedzi o SuperHSK, darmowym kursie chińskiego na Androida.',
     h1: 'Pytania',
     lead: 'Nie ma tu odpowiedzi na twoje pytanie? Napisz do nas. {mail}',
     ask: 'zapytać',

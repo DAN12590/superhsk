@@ -2,7 +2,7 @@ import type { DocCopy } from './en';
 
 const id: DocCopy = {
   method: {
-    title: 'Cara kerja satu unit — SuperHSK',
+    title: 'Cara kerja satu unit: bahasa Mandarin dalam 7 langkah — SuperHSK',
     h1: 'Cara kerja satu unit',
     lead: 'Kursus ini terdiri dari beberapa unit. Setiap unit membahas satu topik, seperti memesan makanan atau bercerita tentang keluarga, melalui tujuh langkah yang sama.',
     steps: [
@@ -19,7 +19,7 @@ const id: DocCopy = {
     levels: 'Lihat level',
   },
   levels: {
-    title: 'Level — SuperHSK',
+    title: 'HSK 1 sampai HSK 6: level, kosakata, dan tata bahasa — SuperHSK',
     h1: 'Level',
     lead: 'HSK adalah ujian resmi bahasa Mandarin. Kursus ini mengikuti level HSK 3.0 versi terbaru, dan tiap level dibangun dari level sebelumnya. Ketuk kata untuk melihat artinya.',
     method: 'Lihat cara kerja satu unit',
@@ -35,7 +35,8 @@ const id: DocCopy = {
     ],
   },
   faq: {
-    title: 'Pertanyaan — SuperHSK',
+    title: 'Pertanyaan tentang belajar bahasa Mandarin — SuperHSK',
+    description: 'Apakah saya perlu bisa bahasa Mandarin? Apakah gratis? Apakah ini menyiapkan saya untuk ujian HSK? Jawaban tentang SuperHSK, kursus bahasa Mandarin gratis untuk Android.',
     h1: 'Pertanyaan',
     lead: 'Belum menemukan jawabanmu? Kirim pesan kepada kami. {mail}',
     ask: 'bertanya',

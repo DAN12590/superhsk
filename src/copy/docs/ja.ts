@@ -2,7 +2,7 @@ import type { DocCopy } from './en';
 
 const ja: DocCopy = {
   method: {
-    title: 'ユニットの進め方 — SuperHSK',
+    title: 'ユニットの進め方：7つのステップで学ぶ中国語 — SuperHSK',
     h1: 'ユニットの進め方',
     lead: 'コースはユニットごとに進みます。料理の注文や家族の紹介など、毎回ひとつのテーマを7つのステップで学びます。',
     steps: [
@@ -19,7 +19,7 @@ const ja: DocCopy = {
     levels: 'レベルを見る',
   },
   levels: {
-    title: 'レベル — SuperHSK',
+    title: 'HSK 1級から6級まで：レベル・単語・文法 — SuperHSK',
     h1: 'コースのレベル',
     lead: 'HSKは公式の中国語能力試験です。コースは現行のHSK 3.0に沿って、学んだ内容を積み重ねながら進みます。単語をタップすると意味が見られます。',
     method: 'ユニットの進め方を見る',
@@ -35,7 +35,8 @@ const ja: DocCopy = {
     ],
   },
   faq: {
-    title: 'よくある質問 — SuperHSK',
+    title: '中国語学習のよくある質問 — SuperHSK',
+    description: '中国語を知らなくても大丈夫？無料？HSK試験の対策になる？Android向けの無料中国語コース、SuperHSKについてお答えします。',
     h1: 'よくある質問',
     lead: 'ここにない質問はメールでお問い合わせください。{mail}',
     ask: '尋ねる',

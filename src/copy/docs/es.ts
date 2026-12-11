@@ -2,7 +2,7 @@ import type { DocCopy } from './en';
 
 const es: DocCopy = {
   method: {
-    title: 'Cómo funciona una unidad — SuperHSK',
+    title: 'Cómo funciona una unidad: chino en 7 pasos — SuperHSK',
     h1: 'Cómo funciona una unidad',
     lead: 'El curso se divide en unidades. Cada una trata un tema, como pedir comida o hablar de tu familia, y lo recorre siempre en los mismos siete pasos.',
     steps: [
@@ -19,7 +19,7 @@ const es: DocCopy = {
     levels: 'Ver los niveles',
   },
   levels: {
-    title: 'Niveles — SuperHSK',
+    title: 'Del HSK 1 al HSK 6: niveles, palabras y gramática — SuperHSK',
     h1: 'Los niveles',
     lead: 'El HSK es el examen oficial de chino. El curso sigue sus niveles del HSK 3.0, la versión actual, y cada uno se apoya en el anterior. Toca una palabra para ver qué significa.',
     method: 'Ver cómo funciona una unidad',
@@ -35,7 +35,8 @@ const es: DocCopy = {
     ],
   },
   faq: {
-    title: 'Preguntas — SuperHSK',
+    title: 'Preguntas sobre aprender chino — SuperHSK',
+    description: '¿Necesito saber chino? ¿Es gratis? ¿Me prepara para el examen HSK? Respuestas sobre SuperHSK, el curso de chino gratis para Android.',
     h1: 'Preguntas',
     lead: 'Si la tuya no está aquí, escríbenos. {mail}',
     ask: 'preguntar',

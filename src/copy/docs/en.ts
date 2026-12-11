@@ -4,7 +4,7 @@
  */
 const en = {
   method: {
-    title: 'How a unit works — SuperHSK',
+    title: 'How a unit works: Chinese in 7 steps — SuperHSK',
     h1: 'How a unit works',
     lead: 'The course is a path of units. Each one takes a topic, like ordering food or talking about your family, and walks you through it in the same seven steps.',
     steps: [
@@ -21,7 +21,7 @@ const en = {
     levels: 'See the levels',
   },
   levels: {
-    title: 'Levels — SuperHSK',
+    title: 'HSK 1 to HSK 6: levels, words and grammar — SuperHSK',
     h1: 'The levels',
     lead: 'HSK is the official Chinese exam. The course follows its HSK 3.0 levels, the current version, and each one builds on the one before. Tap a word to see its meaning.',
     method: 'See how a unit works',
@@ -37,7 +37,8 @@ const en = {
     ],
   },
   faq: {
-    title: 'Questions — SuperHSK',
+    title: 'Questions about learning Chinese — SuperHSK',
+    description: 'Do I need to know any Chinese? Is it free? Will it prepare me for the HSK exam? Answers about SuperHSK, the free Chinese course for Android.',
     h1: 'Questions',
     lead: 'If yours is not here, write to us. {mail}',
     ask: 'to ask',

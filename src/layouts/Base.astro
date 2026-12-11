@@ -16,8 +16,8 @@ import Scenery from '../components/Scenery.astro';
 import { copy } from '../copy';
 import { EMAIL, LANGS, NAV, pageLangs, route, url, type Lang, type Page } from '../i18n';
 
-interface Props { lang: Lang; title: string; description: string; page: Page; noindex?: boolean }
-const { lang, title, description, page, noindex = false } = Astro.props;
+interface Props { lang: Lang; title: string; description: string; page: Page; noindex?: boolean; schema?: Record<string, unknown>[] }
+const { lang, title, description, page, noindex = false, schema = [] } = Astro.props;
 const f = copy[lang].footer;
 const labels = { ...copy[lang].nav, privacy: f.privacy };
 const home = url(route(lang, 'home'));
@@ -33,6 +33,25 @@ const navLinks = NAV.map((p) => ({ href: url(route(lang, p)), label: labels[p], 
 const languageLinks = others.map((l) => ({ href: url(route(l, page)), hreflang: l, lang: l, 'data-lang': l, 'aria-current': l === lang ? 'true' as const : undefined }));
 const download = `${home}#download`;
 const badge = copy[lang].badge;
+// For search engines and shared links: the address of this page, its picture and what it is.
+const canonical = site + url(route(lang, page));
+const image = `${site}${url(`og/${lang}.jpg`)}`;
+const LOCALES: Record<Lang, string> = { en: 'en_US', es: 'es_ES', pt: 'pt_BR', fr: 'fr_FR', de: 'de_DE', it: 'it_IT', pl: 'pl_PL', vi: 'vi_VN', th: 'th_TH', id: 'id_ID', ar: 'ar_AR', ko: 'ko_KR', ja: 'ja_JP' };
+const organization = { '@type': 'Organization', '@id': `${site}/#org`, name: 'DanApps', url: `${site}/`, email: EMAIL, logo: `${site}${url('icon-512.png')}` };
+const structured = page === 'home'
+  ? [
+      { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${site}/#site`, name: 'SuperHSK', url: `${site}/`, inLanguage: LANGS, publisher: { '@id': `${site}/#org` } },
+      { '@context': 'https://schema.org', ...organization },
+      {
+        '@context': 'https://schema.org', '@type': 'MobileApplication', name: 'SuperHSK', url: canonical, description,
+        image, screenshot: `${site}${url(`shots/${lang}/wordcard.webp`)}`, inLanguage: lang,
+        operatingSystem: 'Android', applicationCategory: 'EducationalApplication',
+        offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+        publisher: { '@id': `${site}/#org` },
+      },
+      ...schema,
+    ]
+  : schema;
 ---
 <!doctype html>
 <html lang={lang} dir={lang === 'ar' ? 'rtl' : undefined}>
@@ -90,9 +109,21 @@ const badge = copy[lang].badge;
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SuperHSK" />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={image} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={copy[lang].hero.title} />
+  <meta property="og:locale" content={LOCALES[lang]} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href={canonical} />
+  <link rel="sitemap" href={url('sitemap-index.xml')} />
+  <link rel="apple-touch-icon" href={url('icon-180.png')} />
+  {structured.map((data) => <script type="application/ld+json" is:inline set:html={JSON.stringify(data)} />)}
   <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
   {others.map((l) => <link rel="alternate" hreflang={l} href={site + url(route(l, page))} />)}
-  {page === 'home' && <link rel="alternate" hreflang="x-default" href={site + url('')} />}
+  {others.length > 1 && <link rel="alternate" hreflang="x-default" href={site + url(route('en', page))} />}
   <link rel="preload" as="image" href={url('fondo-760.webp')} media="(max-height: 820px)" />
   <link rel="preload" as="image" href={url('fondo-1200.webp')} media="(min-height: 821px)" />
   <ClientRouter />
