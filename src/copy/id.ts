@@ -3,7 +3,7 @@ import type { Copy } from './en';
 export default {
   title: 'SuperHSK — Belajar bahasa Mandarin dari nol sampai HSK 6',
   description: 'Kursus bahasa Mandarin lengkap untuk Android, dari kata pertama sampai HSK 6: nada, menulis hanzi goresan demi goresan, bermain peran dengan AI, dan ujian ala HSK. Seluruh kursus gratis.',
-  badge: { small: 'Segera hadir di', big: 'Google Play' },
+  badge: 'Unduh di Google Play',
   hero: {
     title: 'Belajar bahasa Mandarin dari nol sampai HSK 6.',
     lead: 'Kursus lengkap di ponselmu: pelajaran dengan urutan yang tepat, nada, hanzi, dan percakapan sungguhan. Cukup beberapa menit sehari.',
@@ -51,10 +51,10 @@ export default {
       ['Apakah aku harus sudah bisa bahasa Mandarin?', 'Tidak. Kursus dimulai dari bunyi: pinyin dan empat nada. Kalau sudah bisa sedikit, lulus ujian dan lompat ke depan.'],
       ['Berapa lama setiap hari?', 'Sekitar sepuluh menit: pelajaran berikutnya, ulasan singkat, dan sedikit latihan mendengar. Setiap kata kembali tepat sebelum kamu lupa.'],
       ['Apakah bisa tanpa internet?', 'Bisa. Pelajaran, ulasan, dan kamus bisa dipakai offline. Hanya latihan AI dan pengenalan suara yang butuh koneksi.'],
-      ['Kapan bisa diunduh?', 'SuperHSK segera hadir di Google Play, untuk ponsel Android.'],
+      ['Di mana saya bisa mengunduh aplikasinya?', 'SuperHSK sudah tersedia di Google Play untuk ponsel Android.'],
     ],
   },
-  final: { title: 'Mulai dengan 你好.', lead: 'Dari kata pertama sampai HSK 6, beberapa menit sehari. Segera hadir di Google Play.' },
+  final: { title: 'Mulai dengan 你好.', lead: 'Dari kata pertama sampai HSK 6, beberapa menit sehari. Kini tersedia di Google Play.' },
   intro: { skip: 'Lewati intro' },
   nav: { home: 'Beranda', method: 'Metode', levels: 'Level', faq: 'Pertanyaan' },
   footer: { privacy: 'Privasi', terms: 'Ketentuan', legal: 'Pemberitahuan hukum', contact: 'Kontak', top: 'Kembali ke atas', language: 'Bahasa', menu: 'Menu' },

@@ -3,7 +3,7 @@ import type { Copy } from './en';
 export default {
   title: 'SuperHSK — Apprenez le chinois de zéro au HSK 6',
   description: 'Un cours complet de chinois mandarin pour Android, de votre premier mot au HSK 6 : tons, caractères trait par trait, jeux de rôle avec l’IA et examens façon HSK. Tout le cours est gratuit.',
-  badge: { small: 'Bientôt sur', big: 'Google Play' },
+  badge: 'Disponible sur Google Play',
   hero: {
     title: 'Apprenez le chinois de zéro au HSK 6.',
     lead: 'Un cours complet dans votre poche : des leçons dans le bon ordre, les tons, les caractères et de vraies conversations. Quelques minutes par jour suffisent.',
@@ -51,10 +51,10 @@ export default {
       ['Faut-il déjà connaître le chinois ?', 'Non. Le cours commence par les sons : le pinyin et les quatre tons. Si vous en savez déjà un peu, réussissez un examen pour avancer plus vite.'],
       ['Combien de temps par jour ?', 'Une dizaine de minutes : la leçon suivante, une courte révision et un peu d’écoute. Chaque mot revient juste avant que vous ne l’oubliiez.'],
       ['Ça marche sans internet ?', 'Oui. Les leçons, les révisions et le dictionnaire fonctionnent hors ligne. Seuls les exercices avec l’IA et la reconnaissance vocale ont besoin d’une connexion.'],
-      ['Quand pourrai-je la télécharger ?', 'SuperHSK arrive très bientôt sur Google Play, pour les téléphones Android.'],
+      ['Où puis-je la télécharger ?', 'SuperHSK est désormais disponible sur Google Play pour les téléphones Android.'],
     ],
   },
-  final: { title: 'Commencez par 你好.', lead: 'De votre premier mot au HSK 6, quelques minutes par jour. Bientôt sur Google Play.' },
+  final: { title: 'Commencez par 你好.', lead: 'De votre premier mot au HSK 6, quelques minutes par jour. Dès maintenant sur Google Play.' },
   intro: { skip: "Passer l'intro" },
   nav: { home: 'Accueil', method: 'Méthode', levels: 'Niveaux', faq: 'Questions' },
   footer: { privacy: 'Confidentialité', terms: 'Conditions', legal: 'Mentions légales', contact: 'Contact', top: 'Retour en haut', language: 'Langue', menu: 'Menu' },

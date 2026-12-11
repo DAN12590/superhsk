@@ -14,7 +14,7 @@ import '../styles/cinema.css';
 import { ClientRouter } from 'astro:transitions';
 import Scenery from '../components/Scenery.astro';
 import { copy } from '../copy';
-import { EMAIL, LANGS, NAV, pageLangs, route, url, type Lang, type Page } from '../i18n';
+import { EMAIL, GOOGLE_PLAY_URL, LANGS, NAV, pageLangs, route, url, type Lang, type Page } from '../i18n';
 
 interface Props { lang: Lang; title: string; description: string; page: Page; noindex?: boolean; schema?: Record<string, unknown>[] }
 const { lang, title, description, page, noindex = false, schema = [] } = Astro.props;
@@ -32,7 +32,7 @@ const NAMES: Record<Lang, string> = { en: 'English', es: 'Español', pt: 'Portug
 const navLinks = NAV.map((p) => ({ href: url(route(lang, p)), label: labels[p], current: p === page ? 'page' as const : undefined }));
 const languageLinks = others.map((l) => ({ href: url(route(l, page)), hreflang: l, lang: l, 'data-lang': l, 'aria-current': l === lang ? 'true' as const : undefined }));
 const download = `${home}#download`;
-const badge = copy[lang].badge;
+const [badgeBefore, badgeAfter] = copy[lang].badge.split('Google Play');
 // For search engines and shared links: the address of this page, its picture and what it is.
 const canonical = site + url(route(lang, page));
 const image = `${site}${url(`og/${lang}.jpg`)}`;
@@ -45,7 +45,7 @@ const structured = page === 'home'
       {
         '@context': 'https://schema.org', '@type': 'MobileApplication', name: 'SuperHSK', url: canonical, description,
         image, screenshot: `${site}${url(`shots/${lang}/wordcard.webp`)}`, inLanguage: lang,
-        operatingSystem: 'Android', applicationCategory: 'EducationalApplication',
+        operatingSystem: 'Android', applicationCategory: 'EducationalApplication', installUrl: GOOGLE_PLAY_URL,
         offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
         publisher: { '@id': `${site}/#org` },
       },
@@ -152,7 +152,7 @@ const structured = page === 'home'
     <nav class="bar-panel" id="bar-menu" aria-label={f.menu} hidden data-lenis-prevent>
       {navLinks.map(({ href, label, current }) => <a href={href} aria-current={current}>{label}</a>)}
     </nav>
-    <a class="bar-cta" href={download}><span class="cta-small">{badge.small}</span> <b>{badge.big}</b></a>
+    <a class="bar-cta" href={download}>{badgeBefore && <span class="cta-small">{badgeBefore}</span>}<b>Google Play</b>{badgeAfter && <span class="cta-small">{badgeAfter}</span>}</a>
   </header>
   <div class="page" transition:animate="fade">
     <slot />
@@ -163,7 +163,7 @@ const structured = page === 'home'
       <div class="foot-brand">
         <a class="mark" href={home}><span class="seal" aria-hidden="true" lang="zh-CN">汉</span>SuperHSK</a>
         <p class="foot-tag">{copy[lang].hero.title}</p>
-        <a class="bar-cta" href={download}><span class="cta-small">{badge.small}</span> <b>{badge.big}</b></a>
+        <a class="bar-cta" href={download}>{badgeBefore && <span class="cta-small">{badgeBefore}</span>}<b>Google Play</b>{badgeAfter && <span class="cta-small">{badgeAfter}</span>}</a>
       </div>
       <nav class="foot-nav" aria-label={f.menu}>
         {navLinks.map(({ href, label, current }) => <a href={href} aria-current={current}>{label}</a>)}

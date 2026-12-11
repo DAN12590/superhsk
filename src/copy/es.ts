@@ -3,7 +3,7 @@ import type { Copy } from './en';
 export default {
   title: 'SuperHSK — Aprende chino desde cero hasta el HSK 6',
   description: 'Un curso completo de chino mandarín para Android, de tu primera palabra al HSK 6: tonos, caracteres trazo a trazo, conversaciones con IA y exámenes como los del HSK. Todo el curso es gratis.',
-  badge: { small: 'Muy pronto en', big: 'Google Play' },
+  badge: 'Descárgala en Google Play',
   hero: {
     title: 'Aprende chino desde cero hasta el HSK 6.',
     lead: 'Un curso completo en tu móvil: lecciones en el orden correcto, tonos, caracteres y conversaciones de verdad. Te bastan unos minutos al día.',
@@ -51,10 +51,10 @@ export default {
       ['¿Tengo que saber algo de chino?', 'No. El curso empieza por los sonidos: el pinyin y los cuatro tonos. Si ya sabes algo, aprueba un examen y salta hacia delante.'],
       ['¿Cuánto tiempo lleva al día?', 'Unos diez minutos: la siguiente lección, un repaso corto y un poco de escucha. Cada palabra vuelve justo antes de que la olvides.'],
       ['¿Funciona sin internet?', 'Sí. Las lecciones, los repasos y el diccionario funcionan sin conexión. Solo los ejercicios con IA y el reconocimiento de voz la necesitan.'],
-      ['¿Cuándo puedo descargarla?', 'SuperHSK llega muy pronto a Google Play, para móviles Android.'],
+      ['¿Dónde puedo descargarla?', 'SuperHSK ya está en Google Play para móviles Android.'],
     ],
   },
-  final: { title: 'Empieza por 你好.', lead: 'De tu primera palabra al HSK 6, unos minutos al día. Muy pronto en Google Play.' },
+  final: { title: 'Empieza por 你好.', lead: 'De tu primera palabra al HSK 6, unos minutos al día. Ya disponible en Google Play.' },
   intro: { skip: 'Saltar intro' },
   nav: { home: 'Inicio', method: 'Método', levels: 'Niveles', faq: 'Preguntas' },
   footer: { privacy: 'Privacidad', terms: 'Términos', legal: 'Aviso legal', contact: 'Contacto', top: 'Volver arriba', language: 'Idioma', menu: 'Menú' },

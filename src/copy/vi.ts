@@ -3,7 +3,7 @@ import type { Copy } from './en';
 export default {
   title: 'SuperHSK — Học tiếng Trung từ con số 0 đến HSK 6',
   description: 'Khóa học tiếng Trung phổ thông trọn vẹn trên Android, từ từ đầu tiên đến HSK 6: thanh điệu, viết chữ Hán từng nét, nhập vai với AI và bài thi theo kiểu HSK. Toàn bộ khóa học miễn phí.',
-  badge: { small: 'Sắp có trên', big: 'Google Play' },
+  badge: 'Tải trên Google Play',
   hero: {
     title: 'Học tiếng Trung từ con số 0 đến HSK 6.',
     lead: 'Một khóa học trọn vẹn trong điện thoại của bạn: bài học đúng thứ tự, thanh điệu, chữ Hán và hội thoại thật. Chỉ cần vài phút mỗi ngày.',
@@ -51,10 +51,10 @@ export default {
       ['Tôi có cần biết tiếng Trung trước không?', 'Không. Khóa học bắt đầu từ phát âm: pinyin và bốn thanh điệu. Nếu bạn đã biết một chút, hãy làm bài thi để học vượt.'],
       ['Mỗi ngày mất bao lâu?', 'Khoảng mười phút: bài học tiếp theo, một lượt ôn ngắn và một chút luyện nghe. Mỗi từ sẽ quay lại ngay trước khi bạn quên.'],
       ['Có dùng được khi không có mạng không?', 'Có. Bài học, ôn tập và từ điển đều dùng được ngoại tuyến. Chỉ các bài tập AI và nhận dạng giọng nói cần kết nối.'],
-      ['Khi nào tôi có thể tải về?', 'SuperHSK sắp có trên Google Play, dành cho điện thoại Android.'],
+      ['Tôi có thể tải ứng dụng ở đâu?', 'Bạn có thể tải SuperHSK cho điện thoại Android ngay trên Google Play.'],
     ],
   },
-  final: { title: 'Bắt đầu với 你好.', lead: 'Từ từ đầu tiên đến HSK 6, vài phút mỗi ngày. Sắp có trên Google Play.' },
+  final: { title: 'Bắt đầu với 你好.', lead: 'Từ từ đầu tiên đến HSK 6, vài phút mỗi ngày. Hiện đã có trên Google Play.' },
   intro: { skip: 'Bỏ qua phần mở đầu' },
   nav: { home: 'Trang chủ', method: 'Phương pháp', levels: 'Cấp độ', faq: 'Câu hỏi' },
   footer: { privacy: 'Quyền riêng tư', terms: 'Điều khoản', legal: 'Thông tin pháp lý', contact: 'Liên hệ', top: 'Lên đầu trang', language: 'Ngôn ngữ', menu: 'Menu' },

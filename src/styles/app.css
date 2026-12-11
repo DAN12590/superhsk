@@ -49,14 +49,8 @@
 }
 
 /* ——— play badge ——— */
-.playbadge {
-  display: inline-flex; align-items: center; gap: 12px; margin-top: 34px;
-  padding-block: 10px; padding-inline: 14px 20px; border-radius: 12px; background: var(--ink); color: var(--paper);
-}
-.pb-icon { width: 30px; height: 30px; display: grid; place-items: center; }
-.pb-icon svg { width: 24px; height: 24px; fill: var(--paper); }
-.pb-text { display: grid; line-height: 1.1; font-weight: 600; font-size: 1.2rem; letter-spacing: -0.01em; }
-.pb-text small { font-size: 0.72rem; font-weight: 500; opacity: 0.75; letter-spacing: 0; }
+.playbadge { display: inline-block; margin-top: 24px; }
+.playbadge img { display: block; width: auto; height: 70px; }
 
 /* ——— hero with the app ——— */
 .hero {

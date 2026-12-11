@@ -1,17 +1,11 @@
 ---
-/**
- * Where to get the app. Until the Play listing is public this is a "coming soon" label;
- * once it is live, swap it for Google's official "Get it on Google Play" badge linking to it.
- */
 import { copy } from '../copy';
-import type { Lang } from '../i18n';
+import { GOOGLE_PLAY_URL, url, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
-const t = copy[Astro.props.lang].badge;
+const { lang } = Astro.props;
+const locale = lang === 'pt' ? 'pt-BR' : lang;
 ---
-<span class="playbadge" role="note">
-  <span class="pb-icon" aria-hidden="true">
-    <svg viewBox="0 0 24 24"><path d="M5 3.5v17a.8.8 0 0 0 1.2.7l14.3-8.5a.8.8 0 0 0 0-1.4L6.2 2.8A.8.8 0 0 0 5 3.5Z" /></svg>
-  </span>
-  <span class="pb-text"><small>{t.small}</small>{t.big}</span>
-</span>
+<a class="playbadge" href={`${GOOGLE_PLAY_URL}&hl=${locale}`}>
+  <img src={url(`google-play/${lang}.png`)} alt={copy[lang].badge} width="646" height="250" />
+</a>

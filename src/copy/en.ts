@@ -5,7 +5,7 @@
 const en = {
   title: 'SuperHSK — Learn Chinese from zero to HSK 6',
   description: 'A complete Mandarin course for Android, from your first word to HSK 6: tones, characters stroke by stroke, AI role plays and HSK-style exams. The whole course is free.',
-  badge: { small: 'Coming soon to', big: 'Google Play' },
+  badge: 'Get it on Google Play',
   hero: {
     title: 'Learn Chinese from zero to HSK 6.',
     lead: 'A complete course in your pocket: lessons in the right order, tones, characters and real conversations. A few minutes a day is enough.',
@@ -53,10 +53,10 @@ const en = {
       ['Do I need to know any Chinese?', 'No. The course starts with the sounds: pinyin and the four tones. If you already know some Chinese, pass an exam to jump ahead.'],
       ['How long does it take each day?', 'About ten minutes: the next lesson, a short review and a little listening. Each word comes back just before you would forget it.'],
       ['Does it work without internet?', 'Yes. Lessons, reviews and the dictionary work offline. Only the AI exercises and speech recognition need a connection.'],
-      ['When can I download it?', 'SuperHSK is coming to Google Play very soon, for Android phones.'],
+      ['Where can I download it?', 'SuperHSK is now available on Google Play for Android.'],
     ],
   },
-  final: { title: 'Start with 你好.', lead: 'From your first word to HSK 6, a few minutes a day. Coming soon to Google Play.' },
+  final: { title: 'Start with 你好.', lead: 'From your first word to HSK 6, a few minutes a day. Now available on Google Play.' },
   intro: { skip: 'Skip intro' },
   nav: { home: 'Home', method: 'Method', levels: 'Levels', faq: 'Questions' },
   footer: { privacy: 'Privacy', terms: 'Terms', legal: 'Legal notice', contact: 'Contact', top: 'Back to top', language: 'Language', menu: 'Menu' },

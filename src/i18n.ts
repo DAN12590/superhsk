@@ -7,6 +7,7 @@ export type DocLang = (typeof DOC_LANGS)[number];
 export type Page = 'home' | 'method' | 'levels' | 'faq' | 'privacy' | 'terms' | 'legal';
 
 export const EMAIL = 'danapps.dev@gmail.com';
+export const GOOGLE_PLAY_URL = 'https://play.google.com/store/apps/details?id=io.github.dan12590.superhsk';
 
 /** A path inside the site, with the site base. */
 export const url = (path = '') => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${path}`;
